@@ -1,6 +1,8 @@
 # Website Portofolio
 
-Website portofolio pribadi — kumpulan proyek, tulisan, dan pengalaman.
+Portofolio pribadi seorang software developer — dibangun dengan Next.js 16,
+TypeScript, dan Tailwind CSS v4. Tema gelap navy dengan aksen turquoise,
+animasi scroll reveal, dan navigasi yang ramah keyboard.
 
 ## Stack
 
@@ -36,20 +38,57 @@ Buka [http://localhost:3000](http://localhost:3000).
 
 ```
 src/
-└── app/
-    ├── layout.tsx    # Root layout (font, metadata, provider global)
-    ├── page.tsx      # Halaman utama "/"
-    └── globals.css   # Tailwind + variabel tema
-public/               # Aset statis (gambar, ikon, dsb.)
+├── app/
+│   ├── layout.tsx        # Root layout: font, metadata, skip link
+│   ├── page.tsx          # Susunan seluruh section
+│   └── globals.css       # Token tema, keyframes, utilitas kustom
+├── components/
+│   ├── Navbar.tsx        # Navigasi + scrollspy + menu mobile
+│   ├── Footer.tsx
+│   ├── ProjectCard.tsx   # Kartu proyek yang dapat dipakai ulang
+│   ├── ProjectThumbnail.tsx
+│   ├── Reveal.tsx        # Animasi scroll reveal (IntersectionObserver)
+│   ├── SectionHeading.tsx
+│   └── icons.tsx         # Ikon SVG inline, tanpa dependensi
+├── sections/
+│   ├── Hero.tsx
+│   ├── About.tsx
+│   ├── Projects.tsx
+│   ├── Skills.tsx
+│   ├── Experience.tsx
+│   └── Contact.tsx
+├── data/                 # Semua konten terpusat di sini
+│   ├── site.ts
+│   ├── projects.ts
+│   ├── skills.ts
+│   └── experience.ts
+└── lib/cn.ts             # Penggabung className
 ```
 
-## Konvensi
+## Kustomisasi
 
-- **Server Component secara default.** Tambahkan `"use client"` hanya saat butuh state, event handler, atau API browser.
-- **Styling pakai utility Tailwind.** Buat komponen kecil di `src/components/` kalau markup mulai berulang.
-- **Metadata per halaman** lewat `export const metadata` di file `page.tsx`.
-- **Jangan commit** file `.env*` — sudah masuk `.gitignore`.
+Hampir semua konten berada di `src/data/`, jadi tidak perlu menyentuh komponen:
+
+- **Identitas, tautan, dan tagline** → `src/data/site.ts`
+  Isi `email` agar tombol "Kirim Email" otomatis muncul di bagian kontak.
+- **Proyek** → `src/data/projects.ts`
+  Tautan demo/repo hanya dirender jika diisi, jadi tidak ada tombol mati.
+- **Keahlian** → `src/data/skills.ts`
+- **Timeline perjalanan** → `src/data/experience.ts`
+
+Warna dan font diatur sebagai token di blok `@theme` pada
+`src/app/globals.css`.
+
+## Aksesibilitas
+
+- Skip link ke konten utama.
+- Semua section memakai `aria-labelledby` dan landmark yang tepat.
+- Menu mobile memakai `aria-expanded`/`aria-controls`, bisa ditutup dengan
+  `Escape`, dan tidak dapat difokuskan saat tersembunyi.
+- Mendukung `prefers-reduced-motion`.
+- Skor Lighthouse: Accessibility, Best Practices, dan SEO 100.
 
 ## Deploy
 
-Paling mudah lewat [Vercel](https://vercel.com/new). Alternatif: `npm run build` lalu jalankan `npm run start` di server sendiri.
+Paling mudah lewat [Vercel](https://vercel.com/new). Alternatif: `npm run build`
+lalu jalankan `npm run start` di server sendiri.

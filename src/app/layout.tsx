@@ -1,5 +1,6 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { site } from "@/data/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -12,22 +13,70 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const title = `${site.name} — ${site.role}`;
+
 export const metadata: Metadata = {
   title: {
-    default: "Portofolio Pribadi",
-    template: "%s | Portofolio Pribadi",
+    default: title,
+    template: `%s | ${site.name}`,
   },
-  description:
-    "Kumpulan proyek, tulisan, dan pengalaman pribadi dalam satu tempat.",
+  description: site.heroDescription,
+  keywords: [
+    "software developer",
+    "frontend developer",
+    "portofolio",
+    "Next.js",
+    "TypeScript",
+    "Python",
+    site.name,
+  ],
+  authors: [{ name: site.name, url: site.github }],
+  creator: site.name,
+  openGraph: {
+    type: "website",
+    locale: "id_ID",
+    title,
+    description: site.heroDescription,
+    siteName: site.name,
+  },
+  twitter: {
+    card: "summary",
+    title,
+    description: site.heroDescription,
+  },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export const viewport: Viewport = {
+  themeColor: "#04070e",
+  colorScheme: "dark",
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html
       lang="id"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable}`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-dvh bg-ink font-sans text-fg antialiased">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-ink"
+        >
+          Lewati ke konten utama
+        </a>
+
+        {children}
+
+        <noscript
+          dangerouslySetInnerHTML={{
+            __html: ".reveal{opacity:1;transform:none}",
+          }}
+        />
+      </body>
     </html>
   );
 }
