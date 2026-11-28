@@ -9,6 +9,8 @@ export type Site = {
   email?: string;
   github: string;
   repo: string;
+  /** URL produksi, dipakai untuk metadata, canonical, sitemap, dan robots. */
+  url: string;
   tagline: string;
   heroDescription: string;
 };
@@ -23,6 +25,7 @@ export const site: Site = {
   email: "",
   github: "https://github.com/azzambayanhaq",
   repo: "https://github.com/azzambayanhaq/website-pribadi",
+  url: "https://nicedream.vercel.app",
   tagline:
     "Membangun produk web dan desktop yang rapi, cepat, dan enak dipakai.",
   heroDescription:

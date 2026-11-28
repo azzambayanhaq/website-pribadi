@@ -16,11 +16,15 @@ const geistMono = Geist_Mono({
 const title = `${site.name} — ${site.role}`;
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
   title: {
     default: title,
     template: `%s | ${site.name}`,
   },
   description: site.heroDescription,
+  alternates: {
+    canonical: "/",
+  },
   keywords: [
     "software developer",
     "frontend developer",
@@ -35,6 +39,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "id_ID",
+    url: site.url,
     title,
     description: site.heroDescription,
     siteName: site.name,
