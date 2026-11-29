@@ -71,6 +71,9 @@ Hampir semua konten berada di `src/data/`, jadi tidak perlu menyentuh komponen:
 
 - **Identitas, tautan, dan tagline** → `src/data/site.ts`
   Isi `email` agar tombol "Kirim Email" otomatis muncul di bagian kontak.
+- **Foto profil** → ganti `public/profile.jpg`
+  Gunakan rasio **4:5** (mis. 1200 × 1500 px), crop dari kepala sampai dada
+  atau pinggang atas.
 - **Proyek** → `src/data/projects.ts`
   Tautan demo/repo hanya dirender jika diisi, jadi tidak ada tombol mati.
 - **Keahlian** → `src/data/skills.ts`

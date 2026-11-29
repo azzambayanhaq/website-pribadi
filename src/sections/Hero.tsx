@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { site } from "@/data/site";
 import { Reveal } from "@/components/Reveal";
 import {
@@ -87,77 +88,77 @@ export function Hero() {
           </Reveal>
         </div>
 
-        <Reveal delay={200} className="lg:justify-self-end">
-          <ProfileCard />
+        <Reveal delay={200}>
+          <PortraitCard />
         </Reveal>
       </div>
     </section>
   );
 }
 
-function ProfileCard() {
+function PortraitCard() {
   return (
-    <div className="relative w-full max-w-sm">
+    <div className="relative mx-auto w-full max-w-sm sm:max-w-md lg:mx-0 lg:max-w-none">
+      {/* Glow turquoise yang sangat halus di belakang foto */}
       <div
         aria-hidden="true"
-        className="absolute -inset-6 rounded-[2.5rem] bg-gradient-to-br from-accent/20 via-cyan/10 to-transparent opacity-70 blur-2xl"
+        className="absolute -inset-12 -z-10 rounded-[3rem] bg-[radial-gradient(ellipse_at_50%_42%,rgba(47,240,181,0.2),transparent_64%)] blur-3xl"
       />
 
-      <div className="relative rounded-3xl border border-line/80 bg-surface/50 p-3 shadow-2xl backdrop-blur-xl">
-        <div className="rounded-2xl border border-line/60 bg-ink-soft/80 p-6">
-          <div className="flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
-            <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
-            <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
-            <span className="ml-auto font-mono text-[10px] text-muted/85">
-              profile.ts
-            </span>
-          </div>
+      {/* Bingkai: garis turquoise tipis + permukaan navy */}
+      <div className="relative rounded-[1.75rem] border border-accent/30 bg-surface/30 p-1.5 shadow-[0_40px_90px_-50px_rgba(0,0,0,0.95)] ring-1 ring-accent/[0.08]">
+        <div className="relative aspect-[4/5] overflow-hidden rounded-[1.4rem] bg-ink-soft">
+          <Image
+            src="/profile.jpg"
+            alt={`Foto ${site.name}, ${site.role}`}
+            fill
+            priority
+            sizes="(min-width: 1024px) 460px, (min-width: 640px) 420px, 92vw"
+            className="object-cover object-center saturate-[0.94] contrast-[1.02]"
+          />
 
-          <div className="mt-7 flex flex-col items-center text-center">
-            <div className="relative">
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 rounded-full bg-accent/25 blur-xl"
-              />
-              <div className="relative grid h-24 w-24 place-items-center rounded-full border border-accent/30 bg-gradient-to-br from-accent/20 to-cyan/5">
-                <span className="font-mono text-2xl font-semibold tracking-tight text-accent">
-                  {site.initials}
-                </span>
-              </div>
-            </div>
-            <p className="mt-4 text-sm font-medium text-fg">{site.name}</p>
-            <p className="font-mono text-[11px] text-muted">
-              @{site.handle}
-            </p>
-          </div>
+          {/* Tint navy tipis agar latar foto menyatu dengan halaman */}
+          <div aria-hidden="true" className="absolute inset-0 bg-ink/15" />
 
-          <div className="mt-7 space-y-1.5 rounded-xl border border-line/60 bg-ink/70 p-4 font-mono text-[11px] leading-relaxed">
-            <p>
-              <span className="text-cyan">const</span>{" "}
-              <span className="text-fg">dev</span>{" "}
-              <span className="text-muted">=</span>{" "}
-              <span className="text-muted">{"{"}</span>
-            </p>
-            <p className="pl-3">
-              <span className="text-muted">role:</span>{" "}
-              <span className="text-accent">&quot;{site.role}&quot;</span>,
-            </p>
-            <p className="pl-3">
-              <span className="text-muted">stack:</span>{" "}
-              <span className="text-accent">
-                [&quot;TypeScript&quot;, &quot;Python&quot;]
-              </span>
-              ,
-            </p>
-            <p className="pl-3">
-              <span className="text-muted">based:</span>{" "}
-              <span className="text-accent">&quot;{site.location}&quot;</span>,
-            </p>
-            <p>
-              <span className="text-muted">{"}"}</span>
-            </p>
-          </div>
+          {/* Vignette: meredupkan tepi tanpa mengubah wajah */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,transparent_40%,rgba(4,7,14,0.65)_100%)]"
+          />
+
+          {/* Tepi atas melebur */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 top-0 h-[26%] bg-gradient-to-b from-ink/55 via-ink/20 to-transparent"
+          />
+
+          {/* Bagian bawah melebur ke warna halaman */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 bottom-0 h-[34%] bg-gradient-to-t from-ink via-ink/70 to-transparent"
+          />
+
+          {/* Sentuhan aksen tipis di sisi cahaya */}
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-tr from-accent/[0.06] via-transparent to-cyan/[0.07] mix-blend-soft-light"
+          />
+
+          {/* Label kecil bergaya editor, di area kosong foto */}
+          <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-line/70 bg-ink/70 px-2.5 py-1 font-mono text-[10px] text-muted/90 backdrop-blur-sm">
+            <span className="h-1 w-1 rounded-full bg-accent" aria-hidden="true" />
+            profile.jpg
+          </span>
+
+          {/* Aksen sudut, tipis dan tidak menutupi subjek */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-3 right-3 h-6 w-6 rounded-br-md border-b border-r border-accent/40"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-3 left-3 h-6 w-6 rounded-bl-md border-b border-l border-accent/25"
+          />
         </div>
       </div>
     </div>
