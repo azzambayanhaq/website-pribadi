@@ -29,7 +29,7 @@ export const site: Site = {
   tagline:
     "Membangun produk web dan desktop yang rapi, cepat, dan enak dipakai.",
   heroDescription:
-    "Saya membangun antarmuka web dengan TypeScript dan React, serta aplikasi desktop dengan Python. Fokus saya ada pada detail, performa, dan pengalaman yang bersih.",
+    "Saya membangun antarmuka web dengan bantuan AI dan dengan Tools TypeScript dan React, serta aplikasi desktop dengan Python. Fokus saya ada pada detail, performa, dan pengalaman yang bersih.",
 };
 
 export const navItems = [
