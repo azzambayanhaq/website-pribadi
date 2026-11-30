@@ -1,7 +1,7 @@
 # Website Portofolio
 
 Portofolio pribadi seorang software developer — dibangun dengan Next.js 16,
-TypeScript, dan Tailwind CSS v4. Tema gelap obsidian dengan aksen violet lembut,
+TypeScript, dan Tailwind CSS v4. Tema gelap navy dengan aksen turquoise,
 animasi scroll reveal, dan navigasi yang ramah keyboard.
 
 ## Stack

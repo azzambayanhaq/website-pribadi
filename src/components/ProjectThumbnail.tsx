@@ -18,10 +18,10 @@ const tones: Record<
     glow: "bg-cyan/25",
   },
   violet: {
-    gradient: "from-accent-soft/25 via-accent-soft/5",
-    border: "border-accent-soft/35",
-    text: "text-accent-soft",
-    glow: "bg-accent-soft/25",
+    gradient: "from-violet-400/25 via-violet-400/5",
+    border: "border-violet-400/35",
+    text: "text-violet-300",
+    glow: "bg-violet-400/25",
   },
 };
 

@@ -1,17 +1,17 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #08060f;
-  --color-ink-soft: #0b0816;
-  --color-surface: #120d20;
-  --color-surface-2: #181128;
-  --color-line: #241a3a;
-  --color-line-strong: #332350;
-  --color-fg: #f2eeff;
-  --color-muted: #a99fc4;
-  --color-accent: #a78bfa;
-  --color-accent-soft: #c9b8ff;
-  --color-cyan: #f0abfc;
+  --color-ink: #04070e;
+  --color-ink-soft: #070c17;
+  --color-surface: #0a1120;
+  --color-surface-2: #0e1729;
+  --color-line: #182438;
+  --color-line-strong: #23324e;
+  --color-fg: #e9f0fb;
+  --color-muted: #8ba0bf;
+  --color-accent: #2ff0b5;
+  --color-accent-soft: #8ffcdc;
+  --color-cyan: #38d6ff;
 
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", sans-serif;
