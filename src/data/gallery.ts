@@ -17,7 +17,19 @@ export type GalleryImage = {
 
 export const gallery: GalleryImage[] = [
   {
-    src: "/gallery/profile.jpg",
+    src: "/gallery/another-univers.jpg",
     alt: "Potret @azzambayanhaq, software developer",
+  },
+  {
+    src: "/gallery/lebaran-bersama-istri.jpg",
+    alt: "Berfoto bersama istri dengan latar perbukitan hijau",
+  },
+  {
+    src: "/gallery/bahrul-ulum.jpg",
+    alt: "Potret diri memakai kemeja batik di halaman gedung",
+  },
+  {
+    src: "/gallery/meja-kerja.jpg",
+    alt: "Meja kerja dengan dua monitor dan PC",
   },
 ];
