@@ -75,6 +75,22 @@ export function IconClose(props: IconProps) {
   );
 }
 
+export function IconChevronLeft(props: IconProps) {
+  return (
+    <Stroke {...props}>
+      <path d="m14.5 6-6 6 6 6" />
+    </Stroke>
+  );
+}
+
+export function IconChevronRight(props: IconProps) {
+  return (
+    <Stroke {...props}>
+      <path d="m9.5 6 6 6-6 6" />
+    </Stroke>
+  );
+}
+
 export function IconCheck(props: IconProps) {
   return (
     <Stroke {...props}>

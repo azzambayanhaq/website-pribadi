@@ -1,6 +1,7 @@
-import Image from "next/image";
 import { site } from "@/data/site";
+import { gallery } from "@/data/gallery";
 import { Reveal } from "@/components/Reveal";
+import { PhotoGallery } from "@/components/PhotoGallery";
 import {
   IconArrowRight,
   IconGithub,
@@ -108,46 +109,45 @@ function PortraitCard() {
       {/* Bingkai: garis turquoise tipis + permukaan navy */}
       <div className="relative rounded-[1.75rem] border border-accent/30 bg-surface/30 p-1.5 shadow-[0_40px_90px_-50px_rgba(0,0,0,0.95)] ring-1 ring-accent/[0.08]">
         <div className="relative aspect-[4/5] overflow-hidden rounded-[1.4rem] bg-ink-soft">
-          <Image
-            src="/profile.jpg"
-            alt={`Foto ${site.name}, ${site.role}`}
-            fill
-            priority
-            sizes="(min-width: 1024px) 460px, (min-width: 640px) 420px, 92vw"
-            className="object-cover object-center saturate-[0.94] contrast-[1.02]"
-          />
+          <PhotoGallery
+            images={gallery}
+            imageClassName="object-center saturate-[0.94] contrast-[1.02]"
+            overlay={
+              <>
+                {/* Tint navy tipis agar latar foto menyatu dengan halaman */}
+                <div aria-hidden="true" className="absolute inset-0 bg-ink/15" />
 
-          {/* Tint navy tipis agar latar foto menyatu dengan halaman */}
-          <div aria-hidden="true" className="absolute inset-0 bg-ink/15" />
+                {/* Vignette: meredupkan tepi tanpa mengubah wajah */}
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,transparent_40%,rgba(4,7,14,0.65)_100%)]"
+                />
 
-          {/* Vignette: meredupkan tepi tanpa mengubah wajah */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,transparent_40%,rgba(4,7,14,0.65)_100%)]"
-          />
+                {/* Tepi atas melebur */}
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-x-0 top-0 h-[26%] bg-gradient-to-b from-ink/55 via-ink/20 to-transparent"
+                />
 
-          {/* Tepi atas melebur */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-x-0 top-0 h-[26%] bg-gradient-to-b from-ink/55 via-ink/20 to-transparent"
-          />
+                {/* Bagian bawah melebur ke warna halaman */}
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-x-0 bottom-0 h-[34%] bg-gradient-to-t from-ink via-ink/70 to-transparent"
+                />
 
-          {/* Bagian bawah melebur ke warna halaman */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-x-0 bottom-0 h-[34%] bg-gradient-to-t from-ink via-ink/70 to-transparent"
-          />
-
-          {/* Sentuhan aksen tipis di sisi cahaya */}
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-tr from-accent/[0.06] via-transparent to-cyan/[0.07] mix-blend-soft-light"
+                {/* Sentuhan aksen tipis di sisi cahaya */}
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-tr from-accent/[0.06] via-transparent to-cyan/[0.07] mix-blend-soft-light"
+                />
+              </>
+            }
           />
 
           {/* Label kecil bergaya editor, di area kosong foto */}
-          <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-line/70 bg-ink/70 px-2.5 py-1 font-mono text-[10px] text-muted/90 backdrop-blur-sm">
+          <span className="pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-line/70 bg-ink/70 px-2.5 py-1 font-mono text-[10px] text-muted/90 backdrop-blur-sm">
             <span className="h-1 w-1 rounded-full bg-accent" aria-hidden="true" />
-            profile.jpg
+            {gallery.length > 1 ? "galeri foto" : "profile.jpg"}
           </span>
 
           {/* Aksen sudut, tipis dan tidak menutupi subjek */}
