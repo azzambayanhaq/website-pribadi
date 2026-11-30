@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import { navItems, site } from "@/data/site";
 import { cn } from "@/lib/cn";
 import { IconClose, IconGithub, IconMenu } from "@/components/icons";
@@ -92,10 +93,19 @@ export function Navbar() {
       )}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
-        <a href="#top" className="group flex items-center gap-3 rounded-lg">
-          <span className="grid h-9 w-9 place-items-center rounded-lg border border-accent/30 bg-accent/10 font-mono text-sm font-semibold text-accent transition-colors group-hover:border-accent/60 group-hover:bg-accent/15">
-            {site.initials}
-          </span>
+        <a
+          href="#top"
+          aria-label={`${site.name} — kembali ke atas`}
+          className="group flex items-center gap-3 rounded-lg"
+        >
+          <Image
+            src="/favicon.ico"
+            alt=""
+            width={36}
+            height={36}
+            unoptimized
+            className="h-9 w-9 rounded-lg object-cover transition-transform group-hover:scale-105"
+          />
           <span className="hidden leading-tight lg:block">
             <span className="block text-sm font-medium text-fg">
               {site.name}
