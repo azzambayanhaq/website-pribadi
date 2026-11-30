@@ -80,7 +80,7 @@ export function ProjectThumbnail({ project }: { project: Project }) {
         </div>
 
         {project.images?.length ? (
-          <div className="relative min-h-56 flex-1 overflow-hidden rounded-lg border border-line/60 bg-ink">
+          <div className="relative aspect-[4/3] min-h-56 w-full flex-none overflow-hidden rounded-lg border border-line/60 bg-ink lg:aspect-auto lg:min-h-0 lg:flex-1">
             <PhotoGallery
               images={project.images}
               autoPlayMs={0}

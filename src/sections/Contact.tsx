@@ -154,7 +154,7 @@ export function Contact() {
                     <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-muted/85">
                       Instagram
                     </span>
-                    <span className="mt-1 block break-all text-sm font-medium text-fg">
+                    <span className="mt-1 block whitespace-nowrap text-xs font-medium text-fg sm:text-sm">
                       @{site.instagramHandle}
                     </span>
                     <span className="mt-2 inline-flex items-center gap-1 text-xs text-accent transition-colors group-hover:text-accent-soft">
