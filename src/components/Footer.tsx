@@ -1,6 +1,7 @@
 import { navItems, site } from "@/data/site";
+import Image from "next/image";
 import Link from "next/link";
-import { IconArrowUp, IconGithub } from "@/components/icons";
+import { IconGithub } from "@/components/icons";
 
 async function getCurrentYear() {
   "use cache";
@@ -16,9 +17,14 @@ export async function Footer() {
         <div className="flex flex-col gap-10 sm:flex-row sm:items-start sm:justify-between">
           <div className="max-w-sm">
             <Link href="/" className="flex items-center gap-3">
-              <span className="grid h-9 w-9 place-items-center rounded-lg border border-accent/30 bg-accent/10 font-mono text-sm font-semibold text-accent">
-                {site.initials}
-              </span>
+              <Image
+                src="/favicon.ico"
+                alt=""
+                width={36}
+                height={36}
+                unoptimized
+                className="h-9 w-9 rounded-lg object-cover transition-transform hover:scale-105"
+              />
               <span className="text-sm font-medium text-fg">{site.name}</span>
             </Link>
             <p className="mt-4 text-sm leading-relaxed text-muted">
@@ -53,13 +59,6 @@ export async function Footer() {
               className="grid h-10 w-10 place-items-center rounded-lg border border-line/80 text-muted transition-colors hover:border-accent/40 hover:text-accent"
             >
               <IconGithub className="h-4 w-4" aria-hidden="true" />
-            </a>
-            <a
-              href="#top"
-              aria-label="Kembali ke atas"
-              className="grid h-10 w-10 place-items-center rounded-lg border border-line/80 text-muted transition-colors hover:border-accent/40 hover:text-accent"
-            >
-              <IconArrowUp className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>
         </div>
