@@ -16,12 +16,12 @@ export type Site = {
 };
 
 export const site: Site = {
-  name: "Azzam Bayanhaq",
+  name: "NICE DREAM",
   handle: "azzambayanhaq",
-  initials: "AB",
-  role: "Software Developer",
+  initials: "ND",
+  role: "Vibe Coder",
   location: "Indonesia",
-  availability: "Terbuka untuk peluang",
+  availability: "Mencari Peluang",
   email: "",
   github: "https://github.com/azzambayanhaq",
   repo: "https://github.com/azzambayanhaq/website-pribadi",
