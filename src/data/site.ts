@@ -16,7 +16,7 @@ export type Site = {
 };
 
 export const site: Site = {
-  name: "NICE DREAM",
+  name: "Nice Dream",
   handle: "azzambayanhaq",
   initials: "ND",
   role: "Vibe Coder",
@@ -27,9 +27,9 @@ export const site: Site = {
   repo: "https://github.com/azzambayanhaq/website-pribadi",
   url: "https://nicedream.vercel.app",
   tagline:
-    "Membangun produk web dan desktop yang rapi, cepat, dan enak dipakai.",
+    "Membangun produk web dan aplikasi desktop yang rapi dan enak dipakai.",
   heroDescription:
-    "Saya membangun antarmuka web dengan bantuan AI, TypeScript, dan React, serta aplikasi desktop dengan Python. Fokus saya ada pada detail, performa, dan pengalaman yang bersih.",
+    "Perkenalkan, nama saya Muhammad Azzam Bayaanul Haq. Saya baru memulai pada tahun 2026. Saat ini saya sedang belajar membangun aplikasi web dengan bantuan AI, TypeScript, dan React, serta aplikasi desktop dengan Python.",
 };
 
 export const navItems = [

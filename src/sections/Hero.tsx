@@ -39,7 +39,7 @@ export function Hero() {
           <Reveal delay={80}>
             <h1
               id="hero-title"
-              className="mt-6 text-balance text-4xl font-semibold tracking-tight text-fg sm:text-5xl lg:text-[3.4rem] lg:leading-[1.05]"
+              className="mt-6 text-balance text-4xl font-bold tracking-tight text-fg sm:text-5xl lg:text-[3.4rem] lg:leading-[1.05]"
             >
               {site.name}
               <span className="mt-2 block bg-gradient-to-r from-accent via-accent-soft to-cyan bg-clip-text text-transparent">
