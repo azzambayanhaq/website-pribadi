@@ -177,3 +177,22 @@ export function IconGithub(props: IconProps) {
     </svg>
   );
 }
+
+export function IconInstagram(props: IconProps) {
+  return (
+    <Stroke {...props}>
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="0.75" fill="currentColor" stroke="none" />
+    </Stroke>
+  );
+}
+
+export function IconMessageCircle(props: IconProps) {
+  return (
+    <Stroke {...props}>
+      <path d="M20.2 11.5a8.2 8.2 0 0 1-8.2 8.2 8.4 8.4 0 0 1-3.8-.9L3 20l1.3-4.8a8.2 8.2 0 1 1 15.9-3.7Z" />
+      <path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01" />
+    </Stroke>
+  );
+}

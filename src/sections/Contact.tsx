@@ -1,16 +1,25 @@
 import type { ReactNode } from "react";
+import Image from "next/image";
 import { site } from "@/data/site";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
 import {
   IconArrowUpRight,
   IconGithub,
+  IconInstagram,
+  IconMessageCircle,
   IconMail,
   IconMapPin,
   IconSparkles,
 } from "@/components/icons";
 
 export function Contact() {
+  const whatsappDigits = site.whatsappNumber.replace(/\D/g, "");
+  const whatsappIntlNumber = whatsappDigits.startsWith("0")
+    ? `62${whatsappDigits.slice(1)}`
+    : whatsappDigits;
+  const whatsappUrl = `https://wa.me/${whatsappIntlNumber}`;
+
   return (
     <section
       id="contact"
@@ -51,6 +60,31 @@ export function Contact() {
                     <span className="sr-only"> (buka di tab baru)</span>
                   </a>
 
+                  <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-ink transition-colors hover:bg-accent-soft"
+                  >
+                    <IconMessageCircle className="h-4 w-4" aria-hidden="true" />
+                    Chat via WhatsApp
+                    <span className="sr-only"> (buka di tab baru)</span>
+                  </a>
+
+                  <a
+                    href={site.instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-xl border border-line-strong bg-surface/50 px-5 py-3 text-sm font-medium text-fg transition-colors hover:border-accent/40"
+                  >
+                    <IconInstagram
+                      className="h-4 w-4 text-accent"
+                      aria-hidden="true"
+                    />
+                    Instagram
+                    <span className="sr-only"> (buka di tab baru)</span>
+                  </a>
+
                   {site.email ? (
                     <a
                       href={`mailto:${site.email}`}
@@ -66,33 +100,73 @@ export function Contact() {
                 </div>
               </div>
 
-              <ul className="divide-y divide-line/70 overflow-hidden rounded-2xl border border-line/70 bg-ink/50">
-                <ContactRow
-                  icon={<IconGithub className="h-4 w-4" />}
-                  label="GitHub"
-                  value={`@${site.handle}`}
-                  href={site.github}
-                  external
-                />
-                <ContactRow
-                  icon={<IconMapPin className="h-4 w-4" />}
-                  label="Lokasi"
-                  value={site.location}
-                />
-                <ContactRow
-                  icon={<IconSparkles className="h-4 w-4" />}
-                  label="Status"
-                  value={site.availability}
-                />
-                {site.email ? (
+              <div className="space-y-4">
+                <ul className="divide-y divide-line/70 overflow-hidden rounded-2xl border border-line/70 bg-ink/50">
                   <ContactRow
-                    icon={<IconMail className="h-4 w-4" />}
-                    label="Email"
-                    value={site.email}
-                    href={`mailto:${site.email}`}
+                    icon={<IconMessageCircle className="h-4 w-4" />}
+                    label="WhatsApp Business"
+                    value={`+62 ${site.whatsappNumber.slice(1, 4)} ${site.whatsappNumber.slice(4, 8)} ${site.whatsappNumber.slice(8)}`}
+                    href={whatsappUrl}
+                    external
                   />
-                ) : null}
-              </ul>
+                  <ContactRow
+                    icon={<IconGithub className="h-4 w-4" />}
+                    label="GitHub"
+                    value={`@${site.handle}`}
+                    href={site.github}
+                    external
+                  />
+                  <ContactRow
+                    icon={<IconMapPin className="h-4 w-4" />}
+                    label="Lokasi"
+                    value={site.location}
+                  />
+                  <ContactRow
+                    icon={<IconSparkles className="h-4 w-4" />}
+                    label="Status"
+                    value={site.availability}
+                  />
+                  {site.email ? (
+                    <ContactRow
+                      icon={<IconMail className="h-4 w-4" />}
+                      label="Email"
+                      value={site.email}
+                      href={`mailto:${site.email}`}
+                    />
+                  ) : null}
+                </ul>
+
+                <a
+                  href={site.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Buka Instagram @${site.instagramHandle} (buka di tab baru)`}
+                  className="group flex items-center gap-4 rounded-2xl border border-line/70 bg-ink/50 p-4 transition-colors hover:border-accent/35 hover:bg-surface/50"
+                >
+                  <Image
+                    src={site.instagramQr}
+                    alt={`Kode QR Instagram @${site.instagramHandle}`}
+                    width={148}
+                    height={169}
+                    className="h-[132px] w-[116px] shrink-0 rounded-lg object-cover sm:h-[169px] sm:w-[148px]"
+                  />
+                  <span className="min-w-0">
+                    <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-muted/85">
+                      Instagram
+                    </span>
+                    <span className="mt-1 block break-all text-sm font-medium text-fg">
+                      @{site.instagramHandle}
+                    </span>
+                    <span className="mt-2 inline-flex items-center gap-1 text-xs text-accent transition-colors group-hover:text-accent-soft">
+                      Buka profil
+                      <IconArrowUpRight
+                        className="h-3.5 w-3.5"
+                        aria-hidden="true"
+                      />
+                    </span>
+                  </span>
+                </a>
+              </div>
             </div>
           </div>
         </Reveal>

@@ -7,6 +7,10 @@ export type Site = {
   availability: string;
   /** Isi dengan email Anda untuk menampilkan tombol email di bagian kontak. */
   email?: string;
+  instagramHandle: string;
+  instagramUrl: string;
+  instagramQr: string;
+  whatsappNumber: string;
   github: string;
   repo: string;
   /** URL produksi, dipakai untuk metadata, canonical, sitemap, dan robots. */
@@ -23,6 +27,10 @@ export const site: Site = {
   location: "Indonesia",
   availability: "Mencari Peluang",
   email: "",
+  instagramHandle: "azzam_bayanhaq",
+  instagramUrl: "https://www.instagram.com/azzam_bayanhaq/",
+  instagramQr: "/contact/instagram-qr.png",
+  whatsappNumber: "0881012168012",
   github: "https://github.com/azzambayanhaq",
   repo: "https://github.com/azzambayanhaq/website-pribadi",
   url: "https://nicedream.vercel.app",
