@@ -1,4 +1,5 @@
 import type { Project, ProjectAccent } from "@/data/projects";
+import { PhotoGallery } from "@/components/PhotoGallery";
 import { cn } from "@/lib/cn";
 
 const tones: Record<
@@ -61,34 +62,60 @@ export function ProjectThumbnail({ project }: { project: Project }) {
             <span className="h-2 w-2 rounded-full bg-line-strong" />
             <span className="h-2 w-2 rounded-full bg-line-strong" />
           </span>
-          <span className="ml-1 flex-1 truncate rounded bg-surface/70 px-2 py-0.5 font-mono text-[10px] text-muted">
-            {hostOf(project.liveUrl)}
-          </span>
-        </div>
-
-        <div className="flex flex-1 items-center justify-center py-2">
-          <div
-            className={cn(
-              "grid h-20 w-20 place-items-center rounded-2xl border bg-ink/60 backdrop-blur",
-              tone.border,
-            )}
-          >
-            <span
-              className={cn(
-                "font-mono text-xl font-semibold tracking-tight",
-                tone.text,
-              )}
+          {project.liveUrl ? (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Kunjungi ${hostOf(project.liveUrl)} (buka di tab baru)`}
+              className="ml-1 flex-1 truncate rounded bg-surface/70 px-2 py-0.5 font-mono text-[10px] text-muted transition-colors hover:text-accent"
             >
-              {project.monogram}
+              {hostOf(project.liveUrl)}
+            </a>
+          ) : (
+            <span className="ml-1 flex-1 truncate rounded bg-surface/70 px-2 py-0.5 font-mono text-[10px] text-muted">
+              {hostOf(project.liveUrl)}
             </span>
-          </div>
+          )}
         </div>
 
-        <div className="flex items-center gap-1.5" aria-hidden="true">
-          <span className="h-1.5 flex-1 rounded-full bg-line/80" />
-          <span className="h-1.5 w-10 rounded-full bg-line/60" />
-          <span className="h-1.5 w-6 rounded-full bg-line/40" />
-        </div>
+        {project.images?.length ? (
+          <div className="relative min-h-56 flex-1 overflow-hidden rounded-lg border border-line/60 bg-ink">
+            <PhotoGallery
+              images={project.images}
+              autoPlayMs={0}
+              sizes="(min-width: 1024px) 440px, 92vw"
+              className="absolute inset-0"
+              imageClassName="object-contain p-1"
+            />
+          </div>
+        ) : (
+          <>
+            <div className="flex flex-1 items-center justify-center py-2">
+              <div
+                className={cn(
+                  "grid h-20 w-20 place-items-center rounded-2xl border bg-ink/60 backdrop-blur",
+                  tone.border,
+                )}
+              >
+                <span
+                  className={cn(
+                    "font-mono text-xl font-semibold tracking-tight",
+                    tone.text,
+                  )}
+                >
+                  {project.monogram}
+                </span>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-1.5" aria-hidden="true">
+              <span className="h-1.5 flex-1 rounded-full bg-line/80" />
+              <span className="h-1.5 w-10 rounded-full bg-line/60" />
+              <span className="h-1.5 w-6 rounded-full bg-line/40" />
+            </div>
+          </>
+        )}
       </div>
     </div>
   );

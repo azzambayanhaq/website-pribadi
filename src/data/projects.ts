@@ -1,3 +1,5 @@
+import { site } from "@/data/site";
+
 export type ProjectAccent = "emerald" | "cyan" | "violet";
 
 export type Project = {
@@ -9,6 +11,7 @@ export type Project = {
   summary: string;
   description: string;
   stack: string[];
+  images?: { src: string; alt: string }[];
   highlights?: string[];
   liveUrl?: string;
   repoUrl?: string;
@@ -27,6 +30,20 @@ export const projects: Project[] = [
     description:
       "Aplikasi open source untuk mengelola lab komputer: memantau layar siswa, remote control, siaran materi, transfer file, kuis, dan absensi — semuanya berjalan di jaringan lokal tanpa telemetry.",
     stack: ["Python", "PySide6", "asyncio", "Qt", "Windows", "Linux"],
+    images: [
+      {
+        src: "/projects/netdqm/home.webp",
+        alt: "Halaman beranda NetDQM dengan tampilan konsol lab komputer",
+      },
+      {
+        src: "/projects/netdqm/features.webp",
+        alt: "Halaman fitur NetDQM dengan kartu fitur aplikasi",
+      },
+      {
+        src: "/projects/netdqm/downloads.webp",
+        alt: "Halaman unduh NetDQM dengan pilihan aplikasi siswa, guru, dan server",
+      },
+    ],
     highlights: [
       "Autentikasi challenge-response dengan HMAC-SHA256",
       "Kunci jawaban kuis tetap berada di sisi server",
@@ -47,7 +64,15 @@ export const projects: Project[] = [
     description:
       "Situs yang sedang Anda lihat ini. Dibangun dengan App Router, sistem desain kecil berbasis variabel tema, animasi scroll reveal, dan navigasi yang ramah keyboard.",
     stack: ["Next.js 16", "TypeScript", "Tailwind CSS", "React 19"],
+    images: [
+      {
+        src: "/projects/portfolio/home.webp",
+        alt: "Tampilan beranda website portofolio Nice Dream",
+      },
+    ],
+    liveUrl: site.url,
     repoUrl: "https://github.com/azzambayanhaq/website-pribadi",
     accent: "cyan",
+    featured: true,
   },
 ];

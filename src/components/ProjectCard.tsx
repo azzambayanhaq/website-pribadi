@@ -98,7 +98,7 @@ export function ProjectCard({ project, className }: ProjectCardProps) {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3.5 py-2 text-[13px] font-semibold text-ink transition-colors hover:bg-accent-soft"
             >
-              Live Demo
+              Cek websitenya
               <IconArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               <span className="sr-only"> (buka di tab baru)</span>
             </a>
