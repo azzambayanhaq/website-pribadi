@@ -27,9 +27,9 @@ export const skillGroups: SkillGroup[] = [
     items: ["PySide6", "Qt", "Windows", "Linux"],
   },
   {
-    title: "Tooling",
-    caption: "Alur kerja dan kolaborasi",
+    title: "AI & Tooling",
+    caption: "Alat kerja, AI, dan kolaborasi",
     icon: "tools",
-    items: ["Git", "GitHub", "Vercel", "ESLint", "VS Code"],
+    items: ["ChatGPT", "OpenCode", "Git", "GitHub", "Vercel", "ESLint", "VS Code"],
   },
 ];

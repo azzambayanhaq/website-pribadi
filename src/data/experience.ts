@@ -8,25 +8,25 @@ export type TimelineEntry = {
 
 export const timeline: TimelineEntry[] = [
   {
-    period: "2026",
+    period: "19 November 2026",
     title: "NetDQM — aplikasi open source",
     description:
       "Merilis aplikasi manajemen lab komputer dengan Python dan PySide6: pemantauan layar, remote control, siaran materi, transfer file, kuis, dan absensi dalam satu konsol guru.",
-    tags: ["Python", "PySide6", "asyncio", "MIT License"],
+    tags: ["Python", "PySide6", "asyncio", "ChatGPT", "OpenCode", "MIT License"],
   },
   {
-    period: "2026",
+    period: "19 November 2026",
     title: "NetDQM — situs produk",
     description:
       "Membangun situs produk NetDQM dengan HTML, CSS, dan JavaScript: dokumentasi fitur, panduan unduh, dan halaman rilis, lalu dideploy ke Vercel.",
-    tags: ["HTML", "CSS", "JavaScript", "Vercel"],
+    tags: ["HTML", "CSS", "JavaScript", "ChatGPT", "OpenCode", "Vercel"],
   },
   {
-    period: "2026",
+    period: "28 November 2026",
     title: "Website portofolio pribadi",
     description:
       "Membangun situs ini dengan Next.js 16, TypeScript, dan Tailwind CSS v4 — termasuk sistem desain kecil, animasi scroll reveal, dan navigasi yang ramah keyboard.",
-    tags: ["Next.js", "TypeScript", "Tailwind CSS"],
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "ChatGPT", "OpenCode"],
   },
   {
     period: "Sekarang",
