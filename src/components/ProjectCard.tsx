@@ -30,7 +30,7 @@ export function ProjectCard({ project, className }: ProjectCardProps) {
       className={cn(
         "group relative flex flex-col overflow-hidden rounded-2xl border border-line/80 bg-surface/30",
         "transition duration-300 ease-out hover:-translate-y-1 hover:border-accent/35 hover:bg-surface/60",
-        "hover:shadow-[0_28px_70px_-40px_rgba(47,240,181,0.55)]",
+        "hover:shadow-[0_28px_70px_-40px_color-mix(in_oklab,var(--color-accent)_55%,transparent)]",
         "focus-within:-translate-y-1 focus-within:border-accent/35",
         featured && "lg:flex-row",
         className,

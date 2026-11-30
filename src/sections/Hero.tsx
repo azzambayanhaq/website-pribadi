@@ -58,7 +58,7 @@ export function Hero() {
             <div className="mt-9 flex flex-wrap items-center gap-3">
               <a
                 href="#projects"
-                className="group inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-ink shadow-[0_18px_45px_-22px_rgba(47,240,181,0.85)] transition-colors hover:bg-accent-soft"
+                className="group inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-ink shadow-[0_18px_45px_-22px_color-mix(in_oklab,var(--color-accent)_85%,transparent)] transition-colors hover:bg-accent-soft"
               >
                 Lihat Proyek
                 <IconArrowRight
@@ -103,7 +103,7 @@ function PortraitCard() {
       {/* Glow turquoise yang sangat halus di belakang foto */}
       <div
         aria-hidden="true"
-        className="absolute -inset-12 -z-10 rounded-[3rem] bg-[radial-gradient(ellipse_at_50%_42%,rgba(47,240,181,0.2),transparent_64%)] blur-3xl"
+        className="absolute -inset-12 -z-10 rounded-[3rem] bg-[radial-gradient(ellipse_at_50%_42%,color-mix(in_oklab,var(--color-accent)_20%,transparent),transparent_64%)] blur-3xl"
       />
 
       {/* Bingkai: garis turquoise tipis + permukaan navy */}
@@ -120,7 +120,7 @@ function PortraitCard() {
                 {/* Vignette: meredupkan tepi tanpa mengubah wajah */}
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,transparent_40%,rgba(4,7,14,0.65)_100%)]"
+                  className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,transparent_40%,color-mix(in_oklab,var(--color-ink)_65%,transparent)_100%)]"
                 />
 
                 {/* Tepi atas melebur */}
