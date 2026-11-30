@@ -1,4 +1,5 @@
 import { navItems, site } from "@/data/site";
+import Link from "next/link";
 import { IconArrowUp, IconGithub } from "@/components/icons";
 
 async function getCurrentYear() {
@@ -14,12 +15,12 @@ export async function Footer() {
       <div className="mx-auto max-w-6xl px-5 py-12 sm:px-8">
         <div className="flex flex-col gap-10 sm:flex-row sm:items-start sm:justify-between">
           <div className="max-w-sm">
-            <a href="#top" className="flex items-center gap-3">
+            <Link href="/" className="flex items-center gap-3">
               <span className="grid h-9 w-9 place-items-center rounded-lg border border-accent/30 bg-accent/10 font-mono text-sm font-semibold text-accent">
                 {site.initials}
               </span>
               <span className="text-sm font-medium text-fg">{site.name}</span>
-            </a>
+            </Link>
             <p className="mt-4 text-sm leading-relaxed text-muted">
               {site.tagline}
             </p>
@@ -32,12 +33,12 @@ export async function Footer() {
             <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
               {navItems.map((item) => (
                 <li key={item.id}>
-                  <a
-                    href={`#${item.id}`}
+                  <Link
+                    href={`/${item.id}`}
                     className="text-muted transition-colors hover:text-accent"
                   >
                     {item.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

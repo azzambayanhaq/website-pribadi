@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { site } from "@/data/site";
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -74,7 +76,9 @@ export default function RootLayout({
           Lewati ke konten utama
         </a>
 
+        <Navbar />
         {children}
+        <Footer />
 
         <noscript
           dangerouslySetInnerHTML={{

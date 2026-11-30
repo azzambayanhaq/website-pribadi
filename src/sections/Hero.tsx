@@ -1,4 +1,5 @@
 import { site } from "@/data/site";
+import Link from "next/link";
 import { gallery } from "@/data/gallery";
 import { Reveal } from "@/components/Reveal";
 import { PhotoGallery } from "@/components/PhotoGallery";
@@ -56,8 +57,8 @@ export function Hero() {
 
           <Reveal delay={240}>
             <div className="mt-9 flex flex-wrap items-center gap-3">
-              <a
-                href="#projects"
+              <Link
+                href="/projects"
                 className="group inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-ink shadow-[0_18px_45px_-22px_color-mix(in_oklab,var(--color-accent)_85%,transparent)] transition-colors hover:bg-accent-soft"
               >
                 Lihat Proyek
@@ -65,15 +66,15 @@ export function Hero() {
                   className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
                   aria-hidden="true"
                 />
-              </a>
+              </Link>
 
-              <a
-                href="#contact"
+              <Link
+                href="/contact"
                 className="inline-flex items-center gap-2 rounded-xl border border-line-strong bg-surface/50 px-5 py-3 text-sm font-medium text-fg transition-colors hover:border-accent/40 hover:bg-surface"
               >
                 <IconMail className="h-4 w-4 text-accent" aria-hidden="true" />
                 Hubungi Saya
-              </a>
+              </Link>
 
               <a
                 href={site.github}

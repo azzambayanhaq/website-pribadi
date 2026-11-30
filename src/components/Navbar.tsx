@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { navItems, site } from "@/data/site";
 import { cn } from "@/lib/cn";
 import { IconClose, IconGithub, IconMenu } from "@/components/icons";
@@ -10,7 +12,7 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState("");
+  const pathname = usePathname();
 
   useEffect(() => {
     const onScroll = () => {
@@ -19,8 +21,6 @@ export function Navbar() {
 
       setScrolled(y > 10);
       setProgress(max > 0 ? Math.min(1, Math.max(0, y / max)) : 0);
-
-      if (y < 160) setActive("");
     };
 
     onScroll();
@@ -31,28 +31,6 @@ export function Navbar() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
-  }, []);
-
-  useEffect(() => {
-    const sections = navItems
-      .map((item) => document.getElementById(item.id))
-      .filter((element): element is HTMLElement => element !== null);
-
-    if (sections.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-
-        if (visible[0]) setActive(visible[0].target.id);
-      },
-      { rootMargin: "-40% 0px -45% 0px", threshold: [0, 0.2, 0.5, 1] },
-    );
-
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -93,9 +71,10 @@ export function Navbar() {
       )}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
-        <a
-          href="#top"
-          aria-label={`${site.name} — kembali ke atas`}
+        <Link
+          href="/"
+          aria-label={`${site.name} — ke beranda`}
+          onClick={() => setOpen(false)}
           className="group flex items-center gap-3 rounded-lg"
         >
           <Image
@@ -114,18 +93,18 @@ export function Navbar() {
               {site.role}
             </span>
           </span>
-        </a>
+        </Link>
 
         <nav aria-label="Navigasi utama" className="hidden md:block">
           <ul className="flex items-center gap-1">
             {navItems.map((item) => (
               <li key={item.id}>
-                <a
-                  href={`#${item.id}`}
-                  aria-current={active === item.id ? "true" : undefined}
+                <Link
+                  href={`/${item.id}`}
+                  aria-current={pathname === `/${item.id}` ? "page" : undefined}
                   className={cn(
                     "relative block rounded-md px-3 py-2 text-sm transition-colors",
-                    active === item.id
+                    pathname === `/${item.id}`
                       ? "text-accent"
                       : "text-muted hover:text-fg",
                   )}
@@ -135,10 +114,10 @@ export function Navbar() {
                     aria-hidden="true"
                     className={cn(
                       "absolute inset-x-3 -bottom-0.5 h-px bg-accent transition-opacity duration-300",
-                      active === item.id ? "opacity-100" : "opacity-0",
+                      pathname === `/${item.id}` ? "opacity-100" : "opacity-0",
                     )}
                   />
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -155,12 +134,12 @@ export function Navbar() {
             <IconGithub className="h-4 w-4" aria-hidden="true" />
           </a>
 
-          <a
-            href="#contact"
+          <Link
+            href="/contact"
             className="hidden rounded-lg border border-accent/40 bg-accent/10 px-4 py-2 text-sm font-medium text-accent transition-colors hover:border-accent/70 hover:bg-accent/15 md:inline-flex"
           >
             Hubungi
-          </a>
+          </Link>
 
           <button
             type="button"
@@ -197,13 +176,13 @@ export function Navbar() {
           <ul className="flex flex-col gap-1">
             {navItems.map((item, index) => (
               <li key={item.id}>
-                <a
-                  href={`#${item.id}`}
+                <Link
+                  href={`/${item.id}`}
+                  aria-current={pathname === `/${item.id}` ? "page" : undefined}
                   onClick={() => setOpen(false)}
-                  aria-current={active === item.id ? "true" : undefined}
                   className={cn(
                     "flex items-center justify-between rounded-lg px-3 py-3 text-sm transition-colors",
-                    active === item.id
+                    pathname === `/${item.id}`
                       ? "bg-accent/10 text-accent"
                       : "text-muted hover:bg-surface/60 hover:text-fg",
                   )}
@@ -212,7 +191,7 @@ export function Navbar() {
                   <span className="font-mono text-[11px] text-muted/85">
                     {`0${index + 1}`}
                   </span>
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
