@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import { supabase } from "@/lib/supabase";
+import { getSupabaseClient } from "@/lib/supabase";
 
 type Comment = { id: string; name: string; message: string; created_at: string };
 
@@ -13,6 +13,7 @@ export function Feedback() {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
+    const supabase = getSupabaseClient();
     if (!supabase) return;
     void supabase.from("feedback").select("id,name,message,created_at")
       .eq("approved", true).order("created_at", { ascending: false }).limit(20)
@@ -21,6 +22,7 @@ export function Feedback() {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const supabase = getSupabaseClient();
     if (!supabase) { setStatus("Formulir belum tersambung. Silakan kirim kritik dan saran melalui WhatsApp."); return; }
     setBusy(true); setStatus("");
     const { error } = await supabase.from("feedback").insert({ name: name.trim(), message: message.trim() });

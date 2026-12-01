@@ -28,9 +28,6 @@ export function Contact() {
       className="relative scroll-mt-24 border-t border-line/50 py-24 sm:py-28"
     >
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <div className="mb-10">
-          <Feedback />
-        </div>
         <Reveal>
           <div className="relative overflow-hidden rounded-3xl border border-line/80 bg-surface/40 px-6 py-12 sm:px-12 sm:py-16">
             <div
@@ -174,6 +171,9 @@ export function Contact() {
             </div>
           </div>
         </Reveal>
+        <div className="mt-10">
+          <Feedback />
+        </div>
       </div>
     </section>
   );
