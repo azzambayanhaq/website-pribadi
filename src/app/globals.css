@@ -46,6 +46,26 @@ html[data-theme="dark"] {
   color-scheme: dark;
 }
 
+.matrix-canvas { display: block; }
+.cloud-layer { display: none; }
+html[data-theme="light"] .matrix-canvas { display: none; }
+html[data-theme="light"] .cloud-layer {
+  display: block;
+  opacity: 0.42;
+  background:
+    radial-gradient(ellipse 34% 16% at 12% 18%, rgb(255 255 255 / 82%) 0%, transparent 100%),
+    radial-gradient(ellipse 32% 18% at 82% 33%, rgb(255 255 255 / 76%) 0%, transparent 100%),
+    radial-gradient(ellipse 45% 20% at 48% 78%, rgb(130 236 228 / 26%) 0%, transparent 100%);
+  animation: cloud-drift 70s ease-in-out infinite alternate;
+}
+@keyframes cloud-drift {
+  from { transform: translate3d(-1.5%, 0, 0) scale(1); }
+  to { transform: translate3d(1.5%, 1%, 0) scale(1.04); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cloud-layer { animation: none; }
+}
+
 @keyframes ping-slow {
   0% {
     transform: scale(1);

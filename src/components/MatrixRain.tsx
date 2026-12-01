@@ -19,10 +19,11 @@ export function MatrixRain() {
     let height = 0;
     let drops: number[] = [];
     const fontSize = 16;
-    const density = 0.52;
-    const speed = 0.32;
-    const opacity = 0.17;
-    const glow = 5;
+    const density = 0.72;
+    const speed = 0.055;
+    const opacity = 0.12;
+    const glow = 3;
+    const streamLength = 9;
 
     function resize() {
       const bounds = canvas!.getBoundingClientRect();
@@ -32,7 +33,7 @@ export function MatrixRain() {
       canvas!.width = Math.round(width * ratio);
       canvas!.height = Math.round(height * ratio);
       context!.setTransform(ratio, 0, 0, ratio, 0, 0);
-      drops = Array.from({ length: Math.ceil((width / fontSize) * density) }, () =>
+      drops = Array.from({ length: Math.ceil(width / (fontSize / density)) }, () =>
         Math.random() * (height / fontSize),
       );
       drawFrame();
@@ -47,14 +48,20 @@ export function MatrixRain() {
       context.font = `${fontSize}px ui-monospace, monospace`;
       context.shadowBlur = glow;
       for (let i = 0; i < drops.length; i++) {
-        const x = (i / density) * fontSize;
-        const y = drops[i] * fontSize;
+        const x = i * (fontSize / density);
+        const head = drops[i];
         context.fillStyle = i % 4 === 0 ? primary : secondary;
-        context.globalAlpha = opacity;
         context.shadowColor = primary;
-        context.fillText(CHARACTERS[Math.floor(Math.random() * CHARACTERS.length)], x, y);
+        for (let tail = 0; tail < streamLength; tail++) {
+          const row = Math.floor(head) - tail;
+          const y = row * fontSize;
+          if (y < 0 || y > height) continue;
+          context.globalAlpha = opacity * (1 - tail / streamLength);
+          const character = CHARACTERS[((row + i * 7) % CHARACTERS.length + CHARACTERS.length) % CHARACTERS.length];
+          context.fillText(character, x, y);
+        }
         if (!reducedMotion.matches) {
-          drops[i] = y > height && Math.random() > 0.975 ? 0 : drops[i] + speed;
+          drops[i] = head * fontSize > height + streamLength * fontSize && Math.random() > 0.99 ? 0 : head + speed;
         }
       }
       context.globalAlpha = 1;
@@ -73,5 +80,8 @@ export function MatrixRain() {
     };
   }, []);
 
-  return <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute inset-0 -z-0 h-full w-full opacity-80" />;
+  return <div aria-hidden="true" className="site-atmosphere pointer-events-none fixed inset-0 z-0 overflow-hidden">
+    <canvas ref={canvasRef} className="matrix-canvas absolute inset-0 h-full w-full" />
+    <div className="cloud-layer absolute inset-0" />
+  </div>;
 }
