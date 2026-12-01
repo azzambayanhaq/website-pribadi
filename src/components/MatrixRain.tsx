@@ -41,6 +41,8 @@ export function MatrixRain() {
 
     function drawFrame() {
       if (!context || !canvas) return;
+      // Keep theme and resize redraws from leaving multiple RAF loops running.
+      if (frame) window.cancelAnimationFrame(frame);
       const styles = getComputedStyle(document.documentElement);
       const primary = styles.getPropertyValue("--color-matrix-primary").trim() || "#82ece4";
       const secondary = styles.getPropertyValue("--color-matrix-secondary").trim() || "#0fa3a8";
@@ -65,6 +67,7 @@ export function MatrixRain() {
         }
       }
       context.globalAlpha = 1;
+      frame = 0;
       if (!reducedMotion.matches) frame = window.requestAnimationFrame(drawFrame);
     }
 
