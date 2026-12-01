@@ -3,6 +3,7 @@ import Link from "next/link";
 import { gallery } from "@/data/gallery";
 import { Reveal } from "@/components/Reveal";
 import { PhotoGallery } from "@/components/PhotoGallery";
+import { MatrixRain } from "@/components/MatrixRain";
 import {
   IconArrowRight,
   IconGithub,
@@ -24,8 +25,9 @@ export function Hero() {
         <div className="absolute -top-48 left-1/2 h-[34rem] w-[34rem] -translate-x-1/2 rounded-full bg-accent/10 blur-[130px]" />
         <div className="absolute -left-40 top-44 h-80 w-80 rounded-full bg-cyan/10 blur-[120px]" />
       </div>
+      <MatrixRain />
 
-      <div className="mx-auto grid max-w-6xl gap-16 px-5 pb-20 pt-28 sm:px-8 sm:pt-36 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-12 lg:pb-28 lg:pt-40">
+      <div className="relative z-10 mx-auto grid max-w-6xl gap-16 px-5 pb-20 pt-28 sm:px-8 sm:pt-36 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-12 lg:pb-28 lg:pt-40">
         <div>
           <Reveal>
             <p className="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/[0.07] px-3 py-1.5 text-xs font-medium text-accent-soft">
