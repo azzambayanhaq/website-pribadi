@@ -54,8 +54,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#04070e",
-  colorScheme: "dark",
+  themeColor: "#062c30",
+  colorScheme: "light dark",
 };
 
 export default function RootLayout({
@@ -67,6 +67,8 @@ export default function RootLayout({
     <html
       lang="id"
       className={`${geistSans.variable} ${geistMono.variable}`}
+      data-theme="dark"
+      suppressHydrationWarning
     >
       <body className="min-h-dvh bg-ink font-sans text-fg antialiased">
         <a

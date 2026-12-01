@@ -1,18 +1,75 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { navItems, site } from "@/data/site";
 import { cn } from "@/lib/cn";
-import { IconClose, IconGithub, IconMenu } from "@/components/icons";
+import {
+  IconClose,
+  IconGithub,
+  IconMenu,
+  IconMoon,
+  IconSun,
+} from "@/components/icons";
+
+type Theme = "light" | "dark";
+
+const THEME_STORAGE_KEY = "nice-dream-theme";
+const THEME_CHANGE_EVENT = "nice-dream-theme-change";
+
+function subscribeToTheme(callback: () => void) {
+  window.addEventListener(THEME_CHANGE_EVENT, callback);
+  return () => window.removeEventListener(THEME_CHANGE_EVENT, callback);
+}
+
+function getThemeSnapshot(): Theme {
+  return document.documentElement.dataset.theme === "light" ? "light" : "dark";
+}
+
+function getServerThemeSnapshot(): Theme {
+  return "dark";
+}
+
+function setTheme(theme: Theme) {
+  document.documentElement.dataset.theme = theme;
+  document.documentElement.style.colorScheme = theme;
+
+  try {
+    localStorage.setItem(THEME_STORAGE_KEY, theme);
+  } catch {
+    // Tema tetap berubah untuk sesi ini jika penyimpanan browser tidak tersedia.
+  }
+
+  window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
+}
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const theme = useSyncExternalStore(
+    subscribeToTheme,
+    getThemeSnapshot,
+    getServerThemeSnapshot,
+  );
+
+  useEffect(() => {
+    let savedTheme: string | null = null;
+    try {
+      savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+    } catch {
+      // Gunakan mode gelap sebagai nilai awal.
+    }
+
+    if (savedTheme === "light" || savedTheme === "dark") {
+      document.documentElement.dataset.theme = savedTheme;
+      document.documentElement.style.colorScheme = savedTheme;
+      window.dispatchEvent(new Event(THEME_CHANGE_EVENT));
+    }
+  }, []);
 
   useEffect(() => {
     const onScroll = () => {
@@ -124,6 +181,43 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <div
+            role="group"
+            aria-label="Pilih tema"
+            className="inline-flex items-center gap-0.5 rounded-lg border border-line/80 bg-surface/50 p-0.5"
+          >
+            <button
+              type="button"
+              onClick={() => setTheme("light")}
+              aria-label="Mode terang"
+              aria-pressed={theme === "light"}
+              title="Mode terang"
+              className={cn(
+                "grid h-8 w-8 place-items-center rounded-md transition-colors",
+                theme === "light"
+                  ? "bg-accent text-ink"
+                  : "text-muted hover:text-fg",
+              )}
+            >
+              <IconSun className="h-4 w-4" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setTheme("dark")}
+              aria-label="Mode gelap"
+              aria-pressed={theme === "dark"}
+              title="Mode gelap"
+              className={cn(
+                "grid h-8 w-8 place-items-center rounded-md transition-colors",
+                theme === "dark"
+                  ? "bg-accent text-ink"
+                  : "text-muted hover:text-fg",
+              )}
+            >
+              <IconMoon className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+
           <a
             href={site.github}
             target="_blank"

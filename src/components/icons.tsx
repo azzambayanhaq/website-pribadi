@@ -188,6 +188,23 @@ export function IconInstagram(props: IconProps) {
   );
 }
 
+export function IconSun(props: IconProps) {
+  return (
+    <Stroke {...props}>
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+    </Stroke>
+  );
+}
+
+export function IconMoon(props: IconProps) {
+  return (
+    <Stroke {...props}>
+      <path d="M20.4 15.1A8.5 8.5 0 0 1 8.9 3.6 8.5 8.5 0 1 0 20.4 15.1Z" />
+    </Stroke>
+  );
+}
+
 export function IconMessageCircle(props: IconProps) {
   return (
     <Stroke {...props}>
