@@ -25,35 +25,37 @@ export function About() {
                 id="about-title"
                 index="01"
                 eyebrow="Tentang Saya"
-                title="Membangun dengan teliti, dari struktur sampai detail terkecil."
+                title="Terus belajar, bertumbuh, dan membangun hal yang bermanfaat."
               />
             </Reveal>
 
             <div className="mt-8 space-y-5 text-pretty leading-relaxed text-muted">
               <Reveal delay={80}>
                 <p>
-                  Saya seorang pengembang perangkat lunak yang menikmati proses
-                  mengubah masalah nyata menjadi produk yang sederhana dan enak
-                  dipakai.
+                  Nama saya Muhammad Azzam Bayaanul Haq. Saya lahir pada tahun
+                  1999 dan merupakan lulusan jurusan Otomotif SMK Negeri 1
+                  Gunung Sindur tahun 2017.
                 </p>
               </Reveal>
 
               <Reveal delay={140}>
                 <p>
-                  Saat ini saya banyak bekerja dengan TypeScript dan React untuk
-                  antarmuka web, serta Python dan PySide6 untuk aplikasi
-                  desktop. Bagi saya, detail kecil &mdash; jarak, tipografi, dan
-                  kecepatan &mdash; yang membuat sebuah produk terasa
-                  profesional.
+                  Sejak 2018 saya bekerja di DQM (Darul Qur’an Mulia). Saya
+                  pernah bertugas sebagai operator laboratorium komputer dan
+                  kini bekerja sebagai teknisi jaringan. Walaupun masih terus
+                  mengembangkan kemampuan, saya selalu ingin belajar lebih
+                  dalam tentang teknologi. Saya juga sedang menempuh pendidikan
+                  S1 Manajemen Keuangan di Universitas Pamulang.
                 </p>
               </Reveal>
 
               <Reveal delay={200}>
                 <p>
-                  Proyek pertama saya, NetDQM, adalah aplikasi open source untuk
-                  manajemen lab komputer. Aplikasi ini memantau layar siswa,
-                  mengirim file, dan menjalankan kuis di jaringan lokal tanpa
-                  bergantung pada internet.
+                  Saya mulai belajar pemrograman dari teman sekantor. Dari
+                  proses belajar itu, saya berhasil membuat produk pertama saya,
+                  NetDQM, beserta situs untuk mengunduhnya. Sekarang saya sedang
+                  mencoba hal-hal baru dan sangat terbuka terhadap saran serta
+                  masukan.
                 </p>
               </Reveal>
 

@@ -157,7 +157,7 @@ export function Navbar() {
             {navItems.map((item) => (
               <li key={item.id}>
                 <Link
-                  href={`/${item.id}`}
+                  href={pathname === "/" ? `#${item.id}` : `/${item.id}`}
                   aria-current={pathname === `/${item.id}` ? "page" : undefined}
                   className={cn(
                     "relative block rounded-md px-3 py-2 text-sm transition-colors",
@@ -271,7 +271,7 @@ export function Navbar() {
             {navItems.map((item, index) => (
               <li key={item.id}>
                 <Link
-                  href={`/${item.id}`}
+                  href={pathname === "/" ? `#${item.id}` : `/${item.id}`}
                   aria-current={pathname === `/${item.id}` ? "page" : undefined}
                   onClick={() => setOpen(false)}
                   className={cn(
