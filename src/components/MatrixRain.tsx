@@ -21,10 +21,10 @@ export function MatrixRain() {
     let drops: number[] = [];
     let fontSize = 16;
     let density = 0.72;
-    let streamLength = 9;
-    let speedPerMs = 0.032;
+    let streamLength = 8;
+    let speedPerMs = 0.022;
 
-    function draw(time: number) {
+    function draw(delta: number) {
       if (!context || !canvas) return;
       const styles = getComputedStyle(document.documentElement);
       const primary = styles.getPropertyValue("--color-matrix-primary").trim() || "#82ece4";
@@ -40,16 +40,16 @@ export function MatrixRain() {
         const x = i * (fontSize / density);
         context.fillStyle = i % 4 === 0 ? primary : secondary;
         for (let tail = 0; tail < streamLength; tail++) {
-          const row = Math.floor(head) - tail;
-          const y = row * fontSize;
+          const row = Math.floor(head / fontSize) - tail;
+          const y = head - tail * fontSize;
           if (y < 0 || y > height) continue;
           context.globalAlpha = (compact.matches ? 0.09 : 0.12) * (1 - tail / streamLength);
           const index = ((row + i * 7) % CHARACTERS.length + CHARACTERS.length) % CHARACTERS.length;
           context.fillText(CHARACTERS[index], x, y);
         }
         if (!reducedMotion.matches) {
-          const next = head + (speedPerMs * time) / fontSize;
-          drops[i] = next * fontSize > height + streamLength * fontSize && Math.random() > 0.99 ? 0 : next;
+          const next = head + speedPerMs * delta;
+          drops[i] = next > height + streamLength * fontSize && Math.random() > 0.99 ? 0 : next;
         }
       }
       context.globalAlpha = 1;
@@ -57,7 +57,9 @@ export function MatrixRain() {
     }
 
     function animate(now: number) {
-      if (now - lastFrameAt >= 50) draw(Math.min(now - lastFrameAt || 50, 100));
+      const delta = lastFrameAt ? Math.min(now - lastFrameAt, 32) : 16.67;
+      draw(delta);
+      lastFrameAt = now;
       if (!reducedMotion.matches && !document.hidden) frame = window.requestAnimationFrame(animate);
     }
 
@@ -73,9 +75,10 @@ export function MatrixRain() {
       context!.setTransform(ratio, 0, 0, ratio, 0, 0);
       fontSize = compact.matches ? 14 : 16;
       density = compact.matches ? 0.46 : 0.72;
-      streamLength = compact.matches ? 6 : 9;
-      speedPerMs = compact.matches ? 0.024 : 0.032;
-      drops = Array.from({ length: Math.ceil(width / (fontSize / density)) }, () => Math.random() * (height / fontSize));
+      streamLength = compact.matches ? 6 : 8;
+      speedPerMs = compact.matches ? 0.03 : 0.04;
+      drops = Array.from({ length: Math.ceil(width / (fontSize / density)) }, () => Math.random() * height);
+      lastFrameAt = 0;
       draw(0);
       if (!reducedMotion.matches && !document.hidden) frame = window.requestAnimationFrame(animate);
     }

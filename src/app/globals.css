@@ -28,10 +28,10 @@ html[data-theme="light"] {
   color-scheme: light;
 
   --color-ink: #d9faf6;
-  --color-ink-soft: #d2e4c7;
+  --color-ink-soft: #d9faf6;
   --color-surface: #ffffff;
   --color-surface-2: #d9faf6;
-  --color-line: #b8ded6;
+  --color-line: #c5e8e2;
   --color-line-strong: #0b6b6e;
   --color-fg: #062c30;
   --color-muted: #527875;
