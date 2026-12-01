@@ -33,7 +33,7 @@ export function Feedback() {
     <h3 id="feedback-title" className="text-xl font-semibold text-fg">Kritik dan Saran</h3>
     <p className="mt-2 text-sm text-muted">Bagikan masukan tentang website ini. Nama atau inisial boleh digunakan; komentar akan ditinjau sebelum ditampilkan.</p>
     <form onSubmit={submit} className="mt-5 grid gap-3">
-      <label className="grid gap-1.5 text-sm text-fg">Nama atau inisial <span className="text-xs text-muted">Opsional</span><input value={name} onChange={e=>setName(e.target.value)} maxLength={40} className="rounded-lg border border-line bg-surface/40 px-3 py-2.5 outline-none focus:border-accent" placeholder="Contoh: A atau Azzam" /></label>
+      <label className="grid gap-1.5 text-sm text-fg">Nama atau inisial <span className="text-xs text-muted">Opsional</span><input value={name} onChange={e=>setName(e.target.value)} maxLength={40} className="rounded-lg border border-line bg-surface/40 px-3 py-2.5 outline-none focus:border-accent" placeholder="Contoh: Budi atau B" /></label>
       <label className="grid gap-1.5 text-sm text-fg">Komentar<textarea required value={message} onChange={e=>setMessage(e.target.value)} maxLength={1000} rows={4} className="resize-y rounded-lg border border-line bg-surface/40 px-3 py-2.5 outline-none focus:border-accent" placeholder="Tulis kritik atau saran..." /></label>
       <div className="flex flex-wrap items-center gap-3"><button disabled={busy} className="rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-ink disabled:opacity-60">{busy ? "Mengirim…" : "Kirim untuk ditinjau"}</button>{status && <p role="status" className="text-sm text-muted">{status}</p>}</div>
     </form>
