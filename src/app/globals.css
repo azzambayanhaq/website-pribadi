@@ -15,6 +15,11 @@
   --color-matrix-primary: #82ece4;
   --color-matrix-secondary: #0fa3a8;
 
+  /* Warna tetap untuk bingkai foto hero; sengaja tidak ikut berubah saat tema berganti. */
+  --color-photo-ink: #03181b;
+  --color-photo-fg: #a3c9c5;
+  --color-photo-accent: #82ece4;
+
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo,

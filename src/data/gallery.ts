@@ -17,15 +17,7 @@ export type GalleryImage = {
 
 export const gallery: GalleryImage[] = [
   {
-    src: "/gallery/another-univers.jpg",
-    alt: "Potret @azzambayanhaq, software developer",
-  },
-  {
-    src: "/gallery/bahrul-ulum.jpg",
-    alt: "Potret diri memakai kemeja batik di halaman gedung",
-  },
-  {
-    src: "/gallery/meja-kerja.jpg",
-    alt: "Meja kerja dengan dua monitor dan PC",
+    src: "/gallery/azzam-portrait.jpg",
+    alt: "Potret Muhammad Azzam Bayaanul Haq dengan latar gelap bertema teal",
   },
 ];
