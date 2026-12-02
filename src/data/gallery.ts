@@ -21,10 +21,6 @@ export const gallery: GalleryImage[] = [
     alt: "Potret @azzambayanhaq, software developer",
   },
   {
-    src: "/gallery/lebaran-bersama-istri.jpg",
-    alt: "Berfoto bersama istri dengan latar perbukitan hijau",
-  },
-  {
     src: "/gallery/bahrul-ulum.jpg",
     alt: "Potret diri memakai kemeja batik di halaman gedung",
   },
