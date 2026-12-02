@@ -27,6 +27,8 @@ type PhotoGalleryProps = {
   sizes?: string;
   className?: string;
   imageClassName?: string;
+  /** Skema warna tombol & titik navigasi. `photo` untuk foto berlatar terang. */
+  controlTone?: "theme" | "photo";
 };
 
 /** Jarak geser minimum (px) sebelum dihitung sebagai swipe. */
@@ -39,7 +41,9 @@ export function PhotoGallery({
   sizes = "(min-width: 1024px) 460px, (min-width: 640px) 420px, 92vw",
   className,
   imageClassName,
+  controlTone = "theme",
 }: PhotoGalleryProps) {
+  const photoControls = controlTone === "photo";
   const count = images.length;
   const [index, setIndex] = useState(0);
   const [hovered, setHovered] = useState(false);
@@ -181,7 +185,11 @@ export function PhotoGallery({
             type="button"
             onClick={() => step(-1)}
             aria-label="Foto sebelumnya"
-            className="absolute left-2 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full border border-line/60 bg-ink/55 text-muted backdrop-blur-sm transition-colors hover:border-accent/40 hover:text-fg"
+            className={
+              photoControls
+                ? "absolute left-2 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-photo-ink/65 text-photo-fg backdrop-blur-sm transition-colors hover:border-photo-accent/50 hover:text-white"
+                : "absolute left-2 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full border border-line/60 bg-ink/55 text-muted backdrop-blur-sm transition-colors hover:border-accent/40 hover:text-fg"
+            }
           >
             <IconChevronLeft className="h-4 w-4" />
           </button>
@@ -190,30 +198,47 @@ export function PhotoGallery({
             type="button"
             onClick={() => step(1)}
             aria-label="Foto berikutnya"
-            className="absolute right-2 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full border border-line/60 bg-ink/55 text-muted backdrop-blur-sm transition-colors hover:border-accent/40 hover:text-fg"
+            className={
+              photoControls
+                ? "absolute right-2 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-photo-ink/65 text-photo-fg backdrop-blur-sm transition-colors hover:border-photo-accent/50 hover:text-white"
+                : "absolute right-2 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full border border-line/60 bg-ink/55 text-muted backdrop-blur-sm transition-colors hover:border-accent/40 hover:text-fg"
+            }
           >
             <IconChevronRight className="h-4 w-4" />
           </button>
 
-          <div className="absolute inset-x-0 bottom-3 flex justify-center gap-1.5">
-            {images.map((image, position) => (
-              <button
-                key={image.src}
-                type="button"
-                aria-label={`Tampilkan foto ${position + 1} dari ${count}`}
-                aria-current={position === index}
-                onClick={() => {
-                  setManual(true);
-                  goTo(position);
-                }}
-                className={cn(
-                  "h-1.5 rounded-full transition-all duration-300",
-                  position === index
-                    ? "w-5 bg-accent"
-                    : "w-1.5 bg-white/35 hover:bg-white/60",
-                )}
-              />
-            ))}
+          <div className="absolute inset-x-0 bottom-3 flex justify-center">
+            <div
+              className={
+                photoControls
+                  ? "flex gap-1.5 rounded-full bg-photo-ink/45 px-2 py-1 backdrop-blur-sm"
+                  : "flex gap-1.5"
+              }
+            >
+              {images.map((image, position) => (
+                <button
+                  key={image.src}
+                  type="button"
+                  aria-label={`Tampilkan foto ${position + 1} dari ${count}`}
+                  aria-current={position === index}
+                  onClick={() => {
+                    setManual(true);
+                    goTo(position);
+                  }}
+                  className={cn(
+                    "h-1.5 rounded-full transition-all duration-300",
+                    position === index ? "w-5" : "w-1.5",
+                    photoControls
+                      ? position === index
+                        ? "bg-photo-accent ring-1 ring-photo-ink/30"
+                        : "bg-white/60 ring-1 ring-photo-ink/30 hover:bg-white/85"
+                      : position === index
+                        ? "bg-accent"
+                        : "bg-white/35 hover:bg-white/60",
+                  )}
+                />
+              ))}
+            </div>
           </div>
 
           <p className="sr-only" aria-live="polite">

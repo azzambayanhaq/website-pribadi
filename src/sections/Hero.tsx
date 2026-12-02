@@ -99,7 +99,7 @@ export function Hero() {
 
 function PortraitCard() {
   return (
-    <div className="relative mx-auto w-full max-w-sm sm:max-w-md lg:mx-0 lg:max-w-none">
+    <div className="relative mx-auto w-full max-w-md sm:max-w-lg lg:mx-0 lg:max-w-none">
       {/* Glow turquoise yang sangat halus di belakang foto */}
       <div
         aria-hidden="true"
@@ -108,8 +108,13 @@ function PortraitCard() {
 
       {/* Bingkai: garis turquoise tipis + permukaan navy */}
       <div className="relative rounded-[1.75rem] border border-accent/30 bg-surface/30 p-1.5 shadow-[0_40px_90px_-50px_rgba(0,0,0,0.95)] ring-1 ring-accent/[0.08]">
-        <div className="relative aspect-[4/5] overflow-hidden rounded-[1.4rem] bg-ink-soft">
-          <PhotoGallery images={gallery} />
+        <div className="relative aspect-square overflow-hidden rounded-[1.4rem] bg-ink-soft">
+          <PhotoGallery
+            images={gallery}
+            controlTone="photo"
+            imageClassName="scale-110"
+            sizes="(min-width: 1024px) 470px, (min-width: 640px) 512px, 92vw"
+          />
 
           {/* Label kecil bergaya editor, di area kosong foto */}
           <span className="pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-photo-ink/70 px-2.5 py-1 font-mono text-[10px] text-photo-fg/90 backdrop-blur-sm">

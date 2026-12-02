@@ -17,7 +17,15 @@ export type GalleryImage = {
 
 export const gallery: GalleryImage[] = [
   {
-    src: "/gallery/azzam-portrait-studio.jpg",
-    alt: "Potret Muhammad Azzam Bayaanul Haq dengan kemeja navy dan latar biru keabuan",
+    src: "/gallery/azzam-crossed-arms.jpg",
+    alt: "Potret Muhammad Azzam Bayaanul Haq dengan tangan terlipat, kemeja navy, dan latar biru keabuan",
+  },
+  {
+    src: "/gallery/azzam-navy-white.jpg",
+    alt: "Potret Muhammad Azzam Bayaanul Haq menghadap kamera dengan kemeja navy dan kaus putih",
+  },
+  {
+    src: "/gallery/azzam-navy-gray.jpg",
+    alt: "Potret Muhammad Azzam Bayaanul Haq menatap ke samping dengan kemeja navy dan latar biru keabuan",
   },
 ];
