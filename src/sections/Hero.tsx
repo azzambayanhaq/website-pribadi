@@ -109,56 +109,13 @@ function PortraitCard() {
       {/* Bingkai: garis turquoise tipis + permukaan navy */}
       <div className="relative rounded-[1.75rem] border border-accent/30 bg-surface/30 p-1.5 shadow-[0_40px_90px_-50px_rgba(0,0,0,0.95)] ring-1 ring-accent/[0.08]">
         <div className="relative aspect-[4/5] overflow-hidden rounded-[1.4rem] bg-ink-soft">
-          <PhotoGallery
-            images={gallery}
-            imageClassName="object-center saturate-[0.94] contrast-[1.02]"
-            overlay={
-              <>
-                {/* Tint gelap tipis agar foto menyatu dengan bingkainya */}
-                <div aria-hidden="true" className="absolute inset-0 bg-photo-ink/20" />
-
-                {/* Vignette: meredupkan tepi tanpa mengubah wajah */}
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,transparent_40%,color-mix(in_oklab,var(--color-photo-ink)_66%,transparent)_100%)]"
-                />
-
-                {/* Tepi atas melebur */}
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-x-0 top-0 h-[26%] bg-gradient-to-b from-photo-ink/55 via-photo-ink/20 to-transparent"
-                />
-
-                {/* Bagian bawah melebur ke warna gelap foto */}
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-x-0 bottom-0 h-[34%] bg-gradient-to-t from-photo-ink via-photo-ink/70 to-transparent"
-                />
-
-                {/* Sentuhan aksen tipis di sisi cahaya */}
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-tr from-accent/[0.06] via-transparent to-cyan/[0.07] mix-blend-soft-light"
-                />
-              </>
-            }
-          />
+          <PhotoGallery images={gallery} />
 
           {/* Label kecil bergaya editor, di area kosong foto */}
           <span className="pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-photo-ink/70 px-2.5 py-1 font-mono text-[10px] text-photo-fg/90 backdrop-blur-sm">
             <span className="h-1 w-1 rounded-full bg-photo-accent" aria-hidden="true" />
             {gallery.length > 1 ? "galeri foto" : "potret"}
           </span>
-
-          {/* Aksen sudut, tipis dan tidak menutupi subjek */}
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute bottom-3 right-3 h-6 w-6 rounded-br-md border-b border-r border-photo-accent/40"
-          />
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute bottom-3 left-3 h-6 w-6 rounded-bl-md border-b border-l border-photo-accent/25"
-          />
         </div>
       </div>
     </div>
