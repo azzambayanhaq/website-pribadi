@@ -44,7 +44,7 @@ export function About() {
                   pernah bertugas sebagai operator laboratorium komputer dan
                   kini bekerja sebagai teknisi jaringan. Walaupun masih terus
                   mengembangkan kemampuan, saya selalu ingin belajar lebih
-                  dalam tentang teknologi. Saya juga sedang menempuh pendidikan
+                  tentang ilmu teknologi. Saya juga sedang menempuh pendidikan
                   S1 Manajemen Keuangan di Universitas Pamulang.
                 </p>
               </Reveal>
