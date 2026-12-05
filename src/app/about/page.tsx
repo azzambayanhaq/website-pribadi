@@ -1,16 +1,13 @@
 import type { Metadata } from "next";
 import { About } from "@/sections/About";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Tentang Saya",
-  description: "Kenali latar belakang, fokus, dan cara kerja Nice Dream.",
-  alternates: { canonical: "/about" },
-};
+export const metadata: Metadata = pageMetadata("/about");
 
 export default function AboutPage() {
   return (
     <main id="main">
-      <About />
+      <About level={1} />
     </main>
   );
 }

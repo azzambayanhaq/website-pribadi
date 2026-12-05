@@ -1,31 +1,24 @@
 /**
- * Daftar foto untuk galeri di hero.
+ * Potret utama di hero.
  *
- * Menambah foto:
- * 1. Simpan file ke `public/gallery/` (mis. `public/gallery/02.jpg`)
- * 2. Tambahkan satu entri di bawah ini dengan `src` dan `alt`
- *
- * Urutan entri menentukan urutan tampil. Jumlah foto tidak dibatasi — jika
- * ada lebih dari satu, tombol panah, titik navigasi, dan swipe otomatis aktif.
+ * Mengganti foto:
+ * 1. Simpan file ke `public/gallery/` (huruf kecil, tanda hubung, tanpa spasi).
+ * 2. Perbarui `src` dan kedua versi `alt` di bawah ini.
+ * 3. Jaga rasio mendekati persegi (disarankan 1200 × 1200 px, di bawah ±250 KB)
+ *    karena bingkai hero berbentuk lingkaran dan memakai `object-cover`.
  */
 export type GalleryImage = {
   /** Path publik, diawali "/" — relatif terhadap folder `public/`. */
   src: string;
   /** Deskripsi singkat untuk pembaca layar. */
   alt: string;
+  /** Versi Inggris dari `alt`. */
+  altEn: string;
 };
 
-export const gallery: GalleryImage[] = [
-  {
-    src: "/gallery/azzam-crossed-arms.jpg",
-    alt: "Potret Muhammad Azzam Bayaanul Haq dengan tangan terlipat, kemeja navy, dan latar biru keabuan",
-  },
-  {
-    src: "/gallery/azzam-navy-white.jpg",
-    alt: "Potret Muhammad Azzam Bayaanul Haq menghadap kamera dengan kemeja navy dan kaus putih",
-  },
-  {
-    src: "/gallery/azzam-navy-gray.jpg",
-    alt: "Potret Muhammad Azzam Bayaanul Haq menatap ke samping dengan kemeja navy dan latar biru keabuan",
-  },
-];
+export const portrait: GalleryImage = {
+  src: "/gallery/azzam-crossed-arms.jpg",
+  alt: "Potret Muhammad Azzam Bayaanul Haq dengan tangan terlipat, kemeja navy, dan latar biru keabuan",
+  altEn:
+    "Portrait of Muhammad Azzam Bayaanul Haq with arms crossed, wearing a navy shirt against a blue-gray background",
+};

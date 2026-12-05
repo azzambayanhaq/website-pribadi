@@ -1,12 +1,13 @@
 "use client";
 
 import { projects } from "@/data/projects";
+import { content } from "@/data/content";
 import { ProjectCard } from "@/components/ProjectCard";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
 import { useT } from "@/components/LanguageProvider";
 
-export function Projects() {
+export function Projects({ level = 2 }: { level?: 1 | 2 }) {
   const t = useT();
   const featured = projects.filter((project) => project.featured);
 
@@ -21,16 +22,20 @@ export function Projects() {
           <SectionHeading
             id="projects-title"
             index="02"
-            eyebrow={t("Proyek Pilihan", "Selected Projects")}
-            title={t("Beberapa hal yang sudah saya bangun.", "A few things I have built.")}
-            description={t("Dari aplikasi desktop open source sampai situs web. Setiap proyek punya tautan ke demo atau kode sumbernya.", "From an open-source desktop app to websites. Each project links to its live site or source code.")}
+            eyebrow={t(...content.sections.projects.eyebrow)}
+            title={t(...content.sections.projects.title)}
+            description={t(...content.sections.projects.description)}
+            level={level}
           />
         </Reveal>
 
         <div className="mt-12 space-y-6">
           {featured.map((project, index) => (
             <Reveal key={project.slug} delay={index * 80}>
-              <ProjectCard project={project} />
+              <ProjectCard
+                project={project}
+                headingLevel={level === 1 ? 2 : 3}
+              />
             </Reveal>
           ))}
         </div>

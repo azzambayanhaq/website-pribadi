@@ -1,9 +1,10 @@
 "use client";
 
 import { site } from "@/data/site";
+import { content } from "@/data/content";
 import Link from "next/link";
 import Image from "next/image";
-import { gallery } from "@/data/gallery";
+import { portrait } from "@/data/gallery";
 import { Reveal } from "@/components/Reveal";
 import { useEffect, useState } from "react";
 import {
@@ -13,17 +14,11 @@ import {
 } from "@/components/icons";
 import { useT } from "@/components/LanguageProvider";
 
-const rotatingSkills = [
-  "a Vibe Coder",
-  "learning React",
-  "learning TypeScript",
-  "learning Python",
-  "building with AI",
-];
+const rotatingSkills = content.hero.rotatingSkills;
 
 export function Hero() {
   const t = useT();
-  const [typedSkill, setTypedSkill] = useState(rotatingSkills[0]);
+  const [typedSkill, setTypedSkill] = useState<string>(rotatingSkills[0]);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -86,7 +81,7 @@ export function Hero() {
                 <span className="absolute inline-flex h-full w-full animate-ping-slow rounded-full bg-accent" />
                 <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
               </span>
-              {t(site.availability, "Open to collaboration")}
+              {t(site.availability, site.availabilityEn)}
             </p>
           </Reveal>
 
@@ -95,19 +90,21 @@ export function Hero() {
               id="hero-title"
               className="mt-6 text-balance text-3xl font-bold tracking-tight text-fg sm:text-5xl lg:text-[3.4rem] lg:leading-[1.05]"
             >
-              Hi, I&apos;m Azzam
-              <span className="mt-2 block min-h-[1.15em] text-[0.82em] bg-gradient-to-r from-accent via-accent-soft to-cyan bg-clip-text text-transparent">
-                <span className="text-fg">I&apos;m </span>
-                <span aria-hidden="true">{typedSkill}</span>
-                <span className="ml-1 inline-block h-[0.82em] w-[2px] translate-y-[0.08em] motion-safe:animate-pulse bg-accent" aria-hidden="true" />
+              <span className="sr-only">{t(...content.hero.heading)}</span>
+              <span aria-hidden="true" className="block">
+                Hi, I&apos;m Azzam
+                <span className="mt-2 block min-h-[1.15em] text-[0.82em] bg-gradient-to-r from-accent via-accent-soft to-cyan bg-clip-text text-transparent">
+                  <span className="text-fg">I&apos;m </span>
+                  {typedSkill}
+                  <span className="ml-1 inline-block h-[0.82em] w-[2px] translate-y-[0.08em] motion-safe:animate-pulse bg-accent" />
+                </span>
               </span>
             </h1>
-            <span className="sr-only">I&apos;m a Vibe Coder, learning React, TypeScript, and Python, and building with AI.</span>
           </Reveal>
 
           <Reveal delay={160}>
             <p className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-muted sm:text-lg">
-              {t(site.heroDescription, "I’m Azzam. I’m learning software development by building real projects—from web applications with React, TypeScript, and AI assistance to desktop applications with Python.")}
+              {t(site.heroDescription, site.heroDescriptionEn)}
             </p>
           </Reveal>
 
@@ -117,7 +114,7 @@ export function Hero() {
                 href="/projects"
                 className="group inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-ink shadow-[0_18px_45px_-22px_color-mix(in_oklab,var(--color-accent)_85%,transparent)] transition-colors hover:bg-accent-soft"
               >
-                {t("Lihat Proyek", "View Projects")}
+                {t(...content.hero.projectsCta)}
                 <IconArrowRight
                   className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
                   aria-hidden="true"
@@ -129,7 +126,7 @@ export function Hero() {
                 className="inline-flex items-center gap-2 rounded-xl border border-line-strong bg-surface/50 px-5 py-3 text-sm font-medium text-fg transition-colors hover:border-accent/40 hover:bg-surface"
               >
                 <IconMail className="h-4 w-4 text-accent" aria-hidden="true" />
-                {t("Hubungi Saya", "Contact Me")}
+                {t(...content.hero.contactCta)}
               </Link>
 
               <a
@@ -140,7 +137,9 @@ export function Hero() {
               >
                 <IconGithub className="h-4 w-4" aria-hidden="true" />
                 GitHub
-                <span className="sr-only"> (buka di tab baru)</span>
+                <span className="sr-only">
+                  {t(...content.common.newTab)}
+                </span>
               </a>
             </div>
           </Reveal>
@@ -155,9 +154,7 @@ export function Hero() {
 }
 
 function PortraitCard() {
-  const portrait = gallery[0];
-
-  if (!portrait) return null;
+  const t = useT();
 
   return (
     <div className="relative mx-auto aspect-square w-full max-w-[22rem] sm:max-w-[27rem] lg:max-w-[31rem]">
@@ -169,7 +166,7 @@ function PortraitCard() {
       <div className="absolute inset-[6%] overflow-hidden rounded-full border-[5px] border-ink bg-ink-soft shadow-[0_28px_90px_-28px_rgba(0,0,0,0.8)]">
         <Image
           src={portrait.src}
-          alt={portrait.alt}
+          alt={t(portrait.alt, portrait.altEn)}
           fill
           priority
           sizes="(min-width: 1024px) 470px, (min-width: 640px) 432px, 84vw"

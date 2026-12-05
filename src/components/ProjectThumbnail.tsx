@@ -1,6 +1,8 @@
 import { useSyncExternalStore } from "react";
 import type { Project, ProjectAccent } from "@/data/projects";
 import { PhotoGallery } from "@/components/PhotoGallery";
+import { content } from "@/data/content";
+import { useT } from "@/components/LanguageProvider";
 import { cn } from "@/lib/cn";
 
 type Theme = "light" | "dark";
@@ -43,19 +45,24 @@ const tones: Record<
   },
 };
 
-function hostOf(url?: string) {
-  if (!url) return "localhost:3000";
+function hostOf(url: string | undefined, fallback: string) {
+  if (!url) return fallback;
   return url.replace(/^https?:\/\//, "").replace(/\/$/, "");
 }
 
 export function ProjectThumbnail({ project }: { project: Project }) {
+  const t = useT();
   const tone = tones[project.accent];
   const theme = useSyncExternalStore(
     subscribeToTheme,
     getThemeSnapshot,
     getServerThemeSnapshot,
   );
-  const projectImages = project.images ?? [];
+  const fallbackHost = t(...content.common.preview);
+  const projectImages = (project.images ?? []).map((image) => ({
+    ...image,
+    alt: t(image.alt, image.altEn ?? image.alt),
+  }));
   const themeImages =
     project.slug === "website-pribadi" && theme === "light"
       ? [...projectImages].reverse()
@@ -94,14 +101,16 @@ export function ProjectThumbnail({ project }: { project: Project }) {
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`Kunjungi ${hostOf(project.liveUrl)} (buka di tab baru)`}
+              aria-label={t(
+                ...content.project.visitHost(hostOf(project.liveUrl, fallbackHost)),
+              )}
               className="ml-1 flex-1 truncate rounded bg-surface/70 px-2 py-0.5 font-mono text-[10px] text-muted transition-colors hover:text-accent"
             >
-              {hostOf(project.liveUrl)}
+              {hostOf(project.liveUrl, fallbackHost)}
             </a>
           ) : (
             <span className="ml-1 flex-1 truncate rounded bg-surface/70 px-2 py-0.5 font-mono text-[10px] text-muted">
-              {hostOf(project.liveUrl)}
+              {hostOf(project.liveUrl, fallbackHost)}
             </span>
           )}
         </div>
@@ -116,6 +125,7 @@ export function ProjectThumbnail({ project }: { project: Project }) {
               className="absolute inset-0"
               imageFit="contain"
               imageClassName="p-1"
+              controlTone="photo"
             />
           </div>
         ) : (

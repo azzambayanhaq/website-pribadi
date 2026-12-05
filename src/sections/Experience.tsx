@@ -1,13 +1,15 @@
 "use client";
 
 import { timeline } from "@/data/experience";
+import { content } from "@/data/content";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
 import { cn } from "@/lib/cn";
 import { useT } from "@/components/LanguageProvider";
 
-export function Experience() {
+export function Experience({ level = 2 }: { level?: 1 | 2 }) {
   const t = useT();
+  const EntryHeading = level === 1 ? "h2" : "h3";
   return (
     <section
       id="journey"
@@ -19,9 +21,10 @@ export function Experience() {
           <SectionHeading
             id="journey-title"
             index="04"
-            eyebrow={t("Perjalanan", "Journey")}
-            title={t("Jejak proyek yang saya kerjakan.", "A timeline of my projects.")}
-            description={t("Urutan singkat dari proyek pertama sampai yang terbaru, beserta teknologi yang terlibat di dalamnya.", "A brief timeline from my first project to the latest, including the technologies involved.")}
+            eyebrow={t(...content.sections.journey.eyebrow)}
+            title={t(...content.sections.journey.title)}
+            description={t(...content.sections.journey.description)}
+            level={level}
           />
         </Reveal>
 
@@ -33,7 +36,7 @@ export function Experience() {
             >
               <Reveal className="hidden sm:block">
                 <p className="pt-1 font-mono text-xs uppercase tracking-[0.18em] text-muted">
-                  {entry.period === "Sekarang" ? t("Sekarang", "Present") : entry.period}
+                  {entry.period === "Sekarang" ? t(...content.common.present) : entry.period}
                 </p>
               </Reveal>
 
@@ -50,15 +53,15 @@ export function Experience() {
                   />
 
                   <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted sm:hidden">
-                    {entry.period === "Sekarang" ? t("Sekarang", "Present") : entry.period}
+                    {entry.period === "Sekarang" ? t(...content.common.present) : entry.period}
                   </p>
 
-                  <h3 className="mt-1 text-lg font-semibold tracking-tight text-fg sm:mt-0">
-                    {t(entry.title, ({ "NetDQM — aplikasi open source": "NetDQM — open-source app", "NetDQM — situs produk": "NetDQM — product website", "Website portofolio pribadi": "Personal portfolio website", "Terbuka untuk peluang baru": "Open to new opportunities" } as Record<string,string>)[entry.title] ?? entry.title)}
-                  </h3>
+                  <EntryHeading className="mt-1 text-lg font-semibold tracking-tight text-fg sm:mt-0">
+                    {t(entry.title, entry.titleEn)}
+                  </EntryHeading>
 
                   <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
-                    {t(entry.description, ({ "Merilis aplikasi manajemen lab komputer dengan Python dan PySide6: pemantauan layar, remote control, siaran materi, transfer file, kuis, dan absensi dalam satu konsol guru.": "Released a computer lab management app built with Python and PySide6, bringing screen monitoring, remote control, lesson broadcasting, file transfer, quizzes, and attendance into one teacher console.", "Membangun situs produk NetDQM dengan HTML, CSS, dan JavaScript: dokumentasi fitur, panduan unduh, dan halaman rilis, lalu dideploy ke Vercel.": "Built the NetDQM product website with HTML, CSS, and JavaScript, including feature docs, download guides, and release pages, then deployed it to Vercel.", "Membangun situs ini dengan Next.js 16, TypeScript, dan Tailwind CSS v4 — termasuk sistem desain kecil, animasi scroll reveal, dan navigasi yang ramah keyboard.": "Built this site with Next.js 16, TypeScript, and Tailwind CSS v4, including a compact design system, scroll reveal animations, and keyboard-friendly navigation." } as Record<string,string>)[entry.description] ?? entry.description)}
+                    {t(entry.description, entry.descriptionEn)}
                   </p>
 
                   {entry.tags?.length ? (

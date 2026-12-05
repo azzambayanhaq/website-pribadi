@@ -5,6 +5,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { MatrixRain } from "@/components/MatrixRain";
 import { LanguageProvider } from "@/components/LanguageProvider";
+import { SkipLink } from "@/components/SkipLink";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -49,7 +50,7 @@ export const metadata: Metadata = {
     siteName: site.name,
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title,
     description: site.heroDescription,
   },
@@ -73,16 +74,18 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem("nice-dream-theme");if(t==="light"||t==="dark"){document.documentElement.setAttribute("data-theme",t);document.documentElement.style.colorScheme=t}}catch(e){}})()`,
+          }}
+        />
+      </head>
       <body className="min-h-dvh bg-ink font-sans text-fg antialiased">
         <MatrixRain />
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-ink"
-        >
-          Lewati ke konten utama
-        </a>
 
         <LanguageProvider>
+          <SkipLink />
           <Navbar />
           <div className="relative z-10 pl-0 transition-[padding] duration-300 lg:pl-[var(--sidebar-width,5rem)]">
             {children}

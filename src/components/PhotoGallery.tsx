@@ -11,7 +11,9 @@ import {
   type ReactNode,
 } from "react";
 import { cn } from "@/lib/cn";
+import { content } from "@/data/content";
 import { IconChevronLeft, IconChevronRight } from "@/components/icons";
+import { useT } from "@/components/LanguageProvider";
 
 export type PhotoGalleryImage = {
   src: string;
@@ -30,6 +32,8 @@ type PhotoGalleryProps = {
   imageFit?: "cover" | "contain";
   /** Skema warna tombol & titik navigasi. `photo` untuk foto berlatar terang. */
   controlTone?: "theme" | "photo";
+  /** Set `true` hanya jika galeri terlihat langsung saat halaman dibuka. */
+  priorityFirst?: boolean;
 };
 
 /** Jarak geser minimum (px) sebelum dihitung sebagai swipe. */
@@ -44,7 +48,9 @@ export function PhotoGallery({
   imageClassName,
   imageFit = "cover",
   controlTone = "theme",
+  priorityFirst = false,
 }: PhotoGalleryProps) {
+  const t = useT();
   const photoControls = controlTone === "photo";
   const count = images.length;
   const [index, setIndex] = useState(0);
@@ -136,7 +142,7 @@ export function PhotoGallery({
       className={cn("relative h-full w-full overflow-hidden", className)}
       role="region"
       aria-roledescription="carousel"
-      aria-label="Galeri foto"
+      aria-label={t(...content.gallery.label)}
       tabIndex={count > 1 ? 0 : -1}
       onKeyDown={onKeyDown}
       onPointerDown={onPointerDown}
@@ -170,7 +176,7 @@ export function PhotoGallery({
               src={image.src}
               alt={image.alt}
               fill
-              priority={position === 0}
+              priority={priorityFirst && position === 0}
               sizes={sizes}
               draggable={false}
               className={cn("object-center", imageClassName)}
@@ -187,7 +193,7 @@ export function PhotoGallery({
           <button
             type="button"
             onClick={() => step(-1)}
-            aria-label="Foto sebelumnya"
+            aria-label={t(...content.gallery.previous)}
             className={
               photoControls
                 ? "absolute left-2 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-photo-ink/65 text-photo-fg backdrop-blur-sm transition-colors hover:border-photo-accent/50 hover:text-white"
@@ -200,7 +206,7 @@ export function PhotoGallery({
           <button
             type="button"
             onClick={() => step(1)}
-            aria-label="Foto berikutnya"
+            aria-label={t(...content.gallery.next)}
             className={
               photoControls
                 ? "absolute right-2 top-1/2 grid h-9 w-9 -translate-y-1/2 place-items-center rounded-full border border-white/20 bg-photo-ink/65 text-photo-fg backdrop-blur-sm transition-colors hover:border-photo-accent/50 hover:text-white"
@@ -214,38 +220,43 @@ export function PhotoGallery({
             <div
               className={
                 photoControls
-                  ? "flex gap-1.5 rounded-full bg-photo-ink/45 px-2 py-1 backdrop-blur-sm"
-                  : "flex gap-1.5"
+                  ? "flex gap-0.5 rounded-full bg-photo-ink/45 px-1.5 py-0.5 backdrop-blur-sm"
+                  : "flex gap-0.5"
               }
             >
               {images.map((image, position) => (
                 <button
                   key={image.src}
                   type="button"
-                  aria-label={`Tampilkan foto ${position + 1} dari ${count}`}
+                  aria-label={t(...content.gallery.showPhoto(position + 1, count))}
                   aria-current={position === index}
                   onClick={() => {
                     setManual(true);
                     goTo(position);
                   }}
-                  className={cn(
-                    "h-1.5 rounded-full transition-all duration-300",
-                    position === index ? "w-5" : "w-1.5",
-                    photoControls
-                      ? position === index
-                        ? "bg-photo-accent ring-1 ring-photo-ink/30"
-                        : "bg-white/60 ring-1 ring-photo-ink/30 hover:bg-white/85"
-                      : position === index
-                        ? "bg-accent"
-                        : "bg-white/35 hover:bg-white/60",
-                  )}
-                />
+                  className="grid h-6 w-6 place-items-center rounded-full"
+                >
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "h-1.5 rounded-full transition-all duration-300",
+                      position === index ? "w-5" : "w-1.5",
+                      photoControls
+                        ? position === index
+                          ? "bg-photo-accent ring-1 ring-photo-ink/30"
+                          : "bg-white/60 ring-1 ring-photo-ink/30"
+                        : position === index
+                          ? "bg-accent"
+                          : "bg-white/35",
+                    )}
+                  />
+                </button>
               ))}
             </div>
           </div>
 
           <p className="sr-only" aria-live="polite">
-            Foto {index + 1} dari {count}
+            {t(...content.gallery.currentPhoto(index + 1, count))}
           </p>
         </>
       )}

@@ -2,7 +2,8 @@
 
 Portofolio pribadi seorang software developer — dibangun dengan Next.js 16,
 React 19, TypeScript, dan Tailwind CSS v4. Tema "Teal Ocean" dengan mode terang
-dan gelap, latar hujan kode Matrix, serta navigasi yang ramah keyboard.
+dan gelap, latar hujan kode Matrix, navigasi yang ramah keyboard, serta
+antarmuka dua bahasa (Indonesia/English) yang bisa diganti tanpa reload.
 
 Situs produksi: <https://nicedream.vercel.app>
 
@@ -79,7 +80,7 @@ Kolom tabel: `id`, `name` (maks. 40 karakter, boleh kosong), `message`
 
 | Rute | Isi |
 | --- | --- |
-| `/` | Hero + galeri foto. Di layar < `md`, semua section ditumpuk di bawah hero |
+| `/` | Hero + potret melingkar. Di layar < `md`, semua section ditumpuk di bawah hero |
 | `/about` | Latar belakang, fokus, dan cara kerja |
 | `/projects` | Kartu proyek + galeri screenshot |
 | `/skills` | Kelompok keahlian dan alat |
@@ -91,16 +92,20 @@ sendiri dan diakses lewat navbar. Di mobile, semua section tetap ada di beranda
 agar bisa digulir dalam satu alur.
 
 `robots.txt` dan `sitemap.xml` dibuat otomatis dari `src/app/robots.ts` dan
-`src/app/sitemap.ts`, memakai `site.url`.
+`src/app/sitemap.ts`, memakai `site.url`. Gambar Open Graph dan kartu Twitter
+dihasilkan oleh `src/app/opengraph-image.tsx` dan `src/app/twitter-image.tsx`
+(1200 × 630, potret hero + screenshot situs).
 
 ## Struktur folder
 
 ```text
 src/
 ├── app/
-│   ├── layout.tsx          # Root layout: font, metadata, Navbar, Footer, latar
+│   ├── layout.tsx          # Root layout: font, metadata, tema pre-paint, Navbar, Footer
 │   ├── page.tsx            # Beranda: Hero (+ semua section di layar kecil)
 │   ├── globals.css         # Token @theme, tema terang, animasi, utilitas
+│   ├── opengraph-image.tsx # Gambar OG 1200×630 (potret + screenshot situs)
+│   ├── twitter-image.tsx   # Memakai ulang gambar OG untuk kartu Twitter
 │   ├── about/page.tsx
 │   ├── projects/page.tsx
 │   ├── skills/page.tsx
@@ -109,15 +114,17 @@ src/
 │   ├── robots.ts
 │   └── sitemap.ts
 ├── components/
-│   ├── Navbar.tsx          # Navigasi halaman, menu mobile, tombol tema, progress bar
+│   ├── Navbar.tsx          # Navigasi halaman, menu mobile, tombol tema & bahasa
 │   ├── Footer.tsx
+│   ├── LanguageProvider.tsx# State bahasa, sinkronisasi <html lang>, judul, deskripsi
+│   ├── SkipLink.tsx        # Tautan lompat ke konten utama (ikut bahasa aktif)
 │   ├── MatrixRain.tsx      # Latar hujan kode (canvas) + lapisan awan mode terang
-│   ├── PhotoGallery.tsx    # Galeri: panah, titik, swipe, keyboard, autoplay
+│   ├── PhotoGallery.tsx    # Galeri screenshot: panah, titik, swipe, keyboard
 │   ├── ProjectCard.tsx     # Kartu proyek
 │   ├── ProjectThumbnail.tsx
 │   ├── Feedback.tsx        # Formulir + daftar komentar (Supabase)
 │   ├── Reveal.tsx          # Animasi scroll reveal (IntersectionObserver)
-│   ├── SectionHeading.tsx
+│   ├── SectionHeading.tsx  # Judul section; <h2> di beranda, <h1> di subpage
 │   └── icons.tsx           # Ikon SVG inline, tanpa dependensi
 ├── sections/               # Tiap halaman merender satu section
 │   ├── Hero.tsx
@@ -128,17 +135,21 @@ src/
 │   └── Contact.tsx
 ├── data/                   # Semua konten terpusat di sini
 │   ├── site.ts             # Identitas, sosial, WhatsApp, URL produksi, navItems
-│   ├── gallery.ts          # Foto galeri hero
+│   ├── content.ts          # Teks antarmuka & section dalam pasangan ID/EN
+│   ├── pageCopy.ts         # Judul + deskripsi metadata per rute (ID/EN)
+│   ├── gallery.ts          # Potret hero
 │   ├── projects.ts         # Proyek + screenshot
 │   ├── skills.ts
 │   └── experience.ts
 └── lib/
     ├── cn.ts               # Penggabung className
+    ├── metadata.ts         # Metadata per halaman dari pageCopy
     └── supabase.ts         # Klien Supabase (null jika env kosong/tidak valid)
 
 public/
-├── gallery/                # Foto hero
-├── projects/<slug>/        # Screenshot proyek (.webp)
+├── gallery/                # Potret hero
+├── og/portfolio-preview.png# Screenshot untuk gambar OG
+├── projects/<slug>/        # Screenshot proyek (.png/.webp)
 └── contact/instagram-qr.png
 
 supabase/feedback.sql       # Skema tabel + policy RLS
@@ -155,25 +166,38 @@ produksi, dan `navItems`. `email` sengaja dibiarkan kosong; selama kosong,
 tombol email di bagian kontak tidak dirender. Nomor WhatsApp ditulis dalam
 format lokal (`08…`) dan otomatis diubah menjadi tautan `wa.me/62…`.
 
-### Galeri hero — `src/data/gallery.ts` + `public/gallery/`
+### Potret hero — `src/data/gallery.ts` + `public/gallery/`
 
 1. Simpan foto ke `public/gallery/` (huruf kecil, tanda hubung, tanpa spasi).
-2. Tambah satu entri `{ src, alt }` di `src/data/gallery.ts`.
-3. Urutan entri menentukan urutan tampil; foto pertama adalah yang muncul duluan.
+2. Perbarui `src`, `alt`, dan `altEn` pada `portrait` di `src/data/gallery.ts`.
 
-Wadah galeri berasio **4:5** dan memakai `object-cover`, jadi rasio lain akan
-terpotong. Ukuran yang disarankan: 1200 × 1500 px, di bawah ±250 KB. Panah,
-titik navigasi, swipe, dan autoplay aktif otomatis saat ada lebih dari satu
-foto. Autoplay berhenti saat kursor/fokus di galeri, tab tidak terlihat, atau
-pengunjung memakai `prefers-reduced-motion`.
+Bingkai hero berbentuk lingkaran dan memakai `object-cover`, jadi rasio lain akan
+terpotong. Ukuran yang disarankan: 1200 × 1200 px, di bawah ±250 KB. Foto ini
+juga dipakai sebagai bahan gambar Open Graph.
 
 ### Proyek — `src/data/projects.ts` + `public/projects/<slug>/`
 
-Setiap proyek punya `title`, `category`, `year`, `summary`, `description`,
-`stack`, `accent`, dan opsional `highlights`, `liveUrl`, `repoUrl`, `featured`,
-serta `images`. Tombol demo/repo hanya dirender jika URL diisi, jadi tidak ada
-tombol mati. Jika `images` berisi lebih dari satu screenshot, panah dan titik
-navigasi muncul otomatis; autoplay dimatikan di kartu proyek.
+Setiap proyek punya `title`, `category`, `year`, `description`, `stack`,
+`accent`, dan opsional `highlights`, `liveUrl`, `repoUrl`, `featured`, serta
+`images`. Versi Inggris memakai `titleEn`, `categoryEn`, `descriptionEn`,
+`highlightsEn`, dan `altEn` per gambar; jika tidak diisi, teks Indonesia yang
+dipakai. Tombol demo/repo hanya dirender jika URL diisi, jadi tidak ada tombol
+mati. Jika `images` berisi lebih dari satu screenshot, panah dan titik navigasi
+muncul otomatis; autoplay dimatikan di kartu proyek.
+
+### Bahasa (ID/EN) — `src/components/LanguageProvider.tsx`
+
+- Pilihan bahasa disimpan di `localStorage` dengan kunci
+  `nice-dream-language`; bawaan Indonesia.
+- Saat bahasa berganti, `LanguageProvider` memperbarui `document.documentElement.lang`,
+  `document.title`, dan `meta[name="description"]`. Sebuah `MutationObserver`
+  memasang kembali nilai itu bila navigasi klien Next.js menimpa metadata server.
+- Teks antarmuka dan section ada di `src/data/content.ts` sebagai pasangan
+  `[Indonesia, English]`; judul/deskripsi metadata per rute ada di
+  `src/data/pageCopy.ts`.
+- Metadata yang dirender server (untuk crawler dan preview media sosial) tetap
+  Bahasa Indonesia. Untuk preview media sosial versi Inggris perlu rute
+  terpisah, mis. `/en/...`.
 
 ### Keahlian dan perjalanan
 
@@ -187,8 +211,10 @@ Ubah satu nilai di sana untuk mengganti warna seluruh situs, termasuk warna
 hujan Matrix (`--color-matrix-primary`, `--color-matrix-secondary`).
 
 Tema awal selalu gelap. Pilihan pengunjung disimpan di `localStorage` dengan
-kunci `nice-dream-theme` dan dipulihkan oleh `Navbar.tsx`. Di mode terang,
-canvas hujan disembunyikan dan diganti lapisan awan dekoratif.
+kunci `nice-dream-theme`. Sebuah skrip inline kecil di `<head>` (`layout.tsx`)
+memasang tema sebelum paint agar tidak ada kedipan; `Navbar.tsx` lalu
+menyelaraskan `theme-color` dan state tombol setelah React aktif. Di mode
+terang, canvas hujan disembunyikan dan diganti lapisan awan dekoratif.
 
 ### Latar hujan kode — `src/components/MatrixRain.tsx`
 
@@ -210,13 +236,15 @@ animasi dikurangi (saat itu hanya satu frame statis yang digambar).
 ## Aksesibilitas
 
 - Skip link ke konten utama, semua section memakai `aria-labelledby`.
+- Satu `<h1>` per halaman dan urutan heading menurun tanpa lompatan level.
 - Menu mobile memakai `aria-expanded`/`aria-controls`, bisa ditutup dengan
   `Escape`, dan tidak dapat difokuskan saat tersembunyi.
 - Galeri bisa dioperasikan dengan tombol panah kiri/kanan, swipe di layar
-  sentuh, dan tombol titik navigasi.
-- `prefers-reduced-motion` mematikan reveal, animasi float, hujan Matrix, dan
+  sentuh, dan tombol titik navigasi; tombol titik punya area sentuh 24 × 24 px.
+- `prefers-reduced-motion` mematikan reveal, animasi ping, hujan Matrix, dan
   smooth scroll.
-- Pesan status formulir memakai `role="status"`.
+- `html[lang]` mengikuti bahasa aktif, dan pesan status formulir memakai
+  `role="status"`.
 
 ## Deploy
 
@@ -228,8 +256,8 @@ Alternatif: `npm run build` lalu `npm run start` di server sendiri.
 
 ## Catatan
 
-- Konten situs ditulis dalam Bahasa Indonesia dan sengaja tidak memuat proyek,
-  pengalaman, atau angka yang tidak nyata.
+- Konten situs ditulis dalam Bahasa Indonesia dan Bahasa Inggris, dan sengaja
+  tidak memuat proyek, pengalaman, atau angka yang tidak nyata.
 - Komentar pengunjung dimoderasi manual lewat dashboard Supabase.
 - `next.config.ts` mengaktifkan Cache Components, partial prefetching, dan
   header keamanan dasar (`X-Content-Type-Options`, `X-Frame-Options`,

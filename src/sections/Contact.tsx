@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 import { Feedback } from "@/components/Feedback";
 import Image from "next/image";
 import { site } from "@/data/site";
+import { content } from "@/data/content";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
 import {
@@ -17,7 +18,7 @@ import {
 } from "@/components/icons";
 import { useT } from "@/components/LanguageProvider";
 
-export function Contact() {
+export function Contact({ level = 2 }: { level?: 1 | 2 }) {
   const t = useT();
   const whatsappDigits = site.whatsappNumber.replace(/\D/g, "");
   const whatsappIntlNumber = whatsappDigits.startsWith("0")
@@ -47,9 +48,10 @@ export function Contact() {
                 <SectionHeading
                   id="contact-title"
                   index="05"
-                  eyebrow={t("Kontak", "Contact")}
-                  title={t("Punya ide atau proyek? Mari bicara.", "Have an idea or project? Let’s talk.")}
-                  description={t("Saya terbuka untuk pekerjaan freelance, kolaborasi open source, atau sekadar bertukar pikiran soal produk dan desain antarmuka.", "I’m open to freelance work, open-source collaboration, or simply exchanging ideas about products and interface design.")}
+                  eyebrow={t(...content.sections.contact.eyebrow)}
+                  title={t(...content.sections.contact.title)}
+                  description={t(...content.sections.contact.description)}
+                  level={level}
                 />
 
                 <div className="mt-8 flex flex-wrap gap-3">
@@ -60,9 +62,11 @@ export function Contact() {
                     className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-ink transition-colors hover:bg-accent-soft"
                   >
                     <IconGithub className="h-4 w-4" aria-hidden="true" />
-                    {t("Hubungi lewat GitHub", "Connect on GitHub")}
+                    {t(...content.contact.githubCta)}
                     <IconArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                    <span className="sr-only"> (buka di tab baru)</span>
+                    <span className="sr-only">
+                      {t(...content.common.newTab)}
+                    </span>
                   </a>
 
                   <a
@@ -72,8 +76,10 @@ export function Contact() {
                     className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-ink transition-colors hover:bg-accent-soft"
                   >
                     <IconMessageCircle className="h-4 w-4" aria-hidden="true" />
-                    {t("Chat via WhatsApp", "Chat on WhatsApp")}
-                    <span className="sr-only"> (buka di tab baru)</span>
+                    {t(...content.contact.whatsappCta)}
+                    <span className="sr-only">
+                      {t(...content.common.newTab)}
+                    </span>
                   </a>
 
                   <a
@@ -87,7 +93,9 @@ export function Contact() {
                       aria-hidden="true"
                     />
                     Instagram
-                    <span className="sr-only"> (buka di tab baru)</span>
+                    <span className="sr-only">
+                      {t(...content.common.newTab)}
+                    </span>
                   </a>
 
                   {site.email ? (
@@ -99,7 +107,7 @@ export function Contact() {
                         className="h-4 w-4 text-accent"
                         aria-hidden="true"
                       />
-                      {t("Kirim Email", "Send Email")}
+                      {t(...content.contact.emailCta)}
                     </a>
                   ) : null}
                 </div>
@@ -123,13 +131,13 @@ export function Contact() {
                   />
                   <ContactRow
                     icon={<IconMapPin className="h-4 w-4" />}
-                    label={t("Lokasi", "Location")}
+                    label={t(...content.contact.location)}
                     value={site.location}
                   />
                   <ContactRow
                     icon={<IconSparkles className="h-4 w-4" />}
-                    label={t("Status", "Availability")}
-                    value={t(site.availability, "Open to collaboration")}
+                    label={t(...content.contact.status)}
+                    value={t(site.availability, site.availabilityEn)}
                   />
                   {site.email ? (
                     <ContactRow
@@ -145,29 +153,31 @@ export function Contact() {
                   href={site.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`Buka Instagram @${site.instagramHandle} (buka di tab baru)`}
                   className="group flex items-center gap-4 rounded-2xl border border-line/70 bg-ink/50 p-4 transition-colors hover:border-accent/35 hover:bg-surface/50"
                 >
                   <Image
                     src={site.instagramQr}
-                    alt={`Kode QR Instagram @${site.instagramHandle}`}
+                    alt={t(...content.contact.instagramQrAlt(site.instagramHandle))}
                     width={148}
                     height={169}
                     className="h-[132px] w-[116px] shrink-0 rounded-lg object-cover sm:h-[169px] sm:w-[148px]"
                   />
                   <span className="min-w-0">
-                    <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-muted/85">
+                    <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
                       Instagram
                     </span>
                     <span className="mt-1 block whitespace-nowrap text-xs font-medium text-fg sm:text-sm">
                       @{site.instagramHandle}
                     </span>
                     <span className="mt-2 inline-flex items-center gap-1 text-xs text-accent transition-colors group-hover:text-accent-soft">
-                      Buka profil
+                      {t(...content.contact.openProfile)}
                       <IconArrowUpRight
                         className="h-3.5 w-3.5"
                         aria-hidden="true"
                       />
+                      <span className="sr-only">
+                        {t(...content.common.newTab)}
+                      </span>
                     </span>
                   </span>
                 </a>
@@ -176,7 +186,7 @@ export function Contact() {
           </div>
         </Reveal>
         <div className="mt-10">
-          <Feedback />
+          <Feedback headingLevel={level === 1 ? 2 : 3} />
         </div>
       </div>
     </section>
@@ -192,13 +202,14 @@ type ContactRowProps = {
 };
 
 function ContactRow({ icon, label, value, href, external }: ContactRowProps) {
-  const content = (
+  const t = useT();
+  const body = (
     <>
       <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-line/70 bg-surface/60 text-accent">
         {icon}
       </span>
       <span className="min-w-0">
-        <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-muted/85">
+        <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
           {label}
         </span>
         <span className="mt-0.5 block truncate text-sm text-fg">{value}</span>
@@ -213,7 +224,7 @@ function ContactRow({ icon, label, value, href, external }: ContactRowProps) {
   );
 
   if (!href) {
-    return <li className="flex items-center gap-3 px-4 py-4">{content}</li>;
+    return <li className="flex items-center gap-3 px-4 py-4">{body}</li>;
   }
 
   return (
@@ -225,8 +236,12 @@ function ContactRow({ icon, label, value, href, external }: ContactRowProps) {
           : {})}
         className="group flex items-center gap-3 px-4 py-4 transition-colors hover:bg-surface/40"
       >
-        {content}
-        {external ? <span className="sr-only"> (buka di tab baru)</span> : null}
+        {body}
+        {external ? (
+          <span className="sr-only">
+            {t(...content.common.newTab)}
+          </span>
+        ) : null}
       </a>
     </li>
   );

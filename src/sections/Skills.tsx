@@ -1,6 +1,7 @@
 "use client";
 
 import { skillGroups } from "@/data/skills";
+import { content } from "@/data/content";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
 import {
@@ -18,8 +19,9 @@ const iconMap = {
   tools: IconWrench,
 };
 
-export function Skills() {
+export function Skills({ level = 2 }: { level?: 1 | 2 }) {
   const t = useT();
+  const GroupHeading = level === 1 ? "h2" : "h3";
   return (
     <section
       id="skills"
@@ -38,9 +40,10 @@ export function Skills() {
           <SectionHeading
             id="skills-title"
             index="03"
-            eyebrow={t("Keahlian", "Skills")}
-            title={t("Perangkat yang saya pakai sehari-hari.", "Tools I use every day.")}
-            description={t("Bukan daftar panjang tanpa arah, tetapi alat yang benar-benar saya gunakan untuk membangun dan merilis produk.", "Not a long list without direction, but the tools I actually use to build and ship products.")}
+            eyebrow={t(...content.sections.skills.eyebrow)}
+            title={t(...content.sections.skills.title)}
+            description={t(...content.sections.skills.description)}
+            level={level}
           />
         </Reveal>
 
@@ -56,11 +59,11 @@ export function Skills() {
                       <Icon className="h-5 w-5" aria-hidden="true" />
                     </span>
                     <div>
-                      <h3 className="text-base font-semibold tracking-tight text-fg">
-                        {t(group.title, ({ "Frontend": "Frontend", "Backend & Scripting": "Backend & Scripting", "Desktop": "Desktop", "AI & Tooling": "AI & Tooling" } as Record<string, string>)[group.title] ?? group.title)}
-                      </h3>
+                      <GroupHeading className="text-base font-semibold tracking-tight text-fg">
+                        {t(group.title, group.titleEn)}
+                      </GroupHeading>
                       <p className="mt-1 text-[13px] text-muted">
-                        {t(group.caption, ({ "Antarmuka yang rapi dan responsif": "Clean, responsive interfaces", "Logika server dan otomasi": "Server logic and automation", "Aplikasi native lintas platform": "Cross-platform native apps", "Alat kerja, AI, dan kolaborasi": "Workflow, AI, and collaboration" } as Record<string, string>)[group.caption] ?? group.caption)}
+                        {t(group.caption, group.captionEn)}
                       </p>
                     </div>
                   </div>
