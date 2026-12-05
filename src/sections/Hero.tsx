@@ -34,7 +34,7 @@ export function Hero() {
         <div className="absolute -left-40 top-44 h-80 w-80 rounded-full bg-cyan/10 blur-[120px]" />
       </div>
       <div className="relative z-10 mx-auto grid max-w-6xl gap-16 px-5 pb-20 pt-28 sm:px-8 sm:pt-36 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-12 lg:pb-28 lg:pt-40">
-        <div>
+        <div className="@container">
           <Reveal>
             <p className="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/[0.07] px-3 py-1.5 text-xs font-medium text-accent-soft">
               <span className="relative flex h-1.5 w-1.5">
@@ -53,7 +53,7 @@ export function Hero() {
               <span className="sr-only">{t(...content.hero.heading)}</span>
               <span aria-hidden="true" className="block">
                 {t(...content.hero.greeting)}Azzam
-                <span className="mt-2 block min-h-[1.15em] text-[0.82em] bg-gradient-to-r from-accent via-accent-soft to-cyan bg-clip-text text-transparent">
+                <span className="hero-typed-line mt-2 block min-h-[1.15em] bg-gradient-to-r from-accent via-accent-soft to-cyan bg-clip-text text-transparent">
                   <span className="text-fg">
                     {t(...content.hero.linePrefix)}
                   </span>

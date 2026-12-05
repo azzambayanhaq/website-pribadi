@@ -147,6 +147,22 @@ html[data-theme="light"] .cloud-layer {
     opacity: 1;
     transform: none;
   }
+
+  /*
+   * Baris kedua judul hero ("Saya …" / "I'm …").
+   *
+   * Ukurannya mengikuti lebar kolom teks lewat container query (`cqw`), bukan
+   * lebar viewport. Kalimat Indonesia paling panjang — "Saya sedang belajar
+   * TypeScript" — jadi patokan agar selalu muat dalam satu baris, sementara
+   * baris bahasa Inggris tidak ikut mengecil berlebihan.
+   *
+   * Batas atas 0.82em menjaga ukuran desktop tetap dekat dengan desain awal.
+   */
+  .hero-typed-line {
+    /* Cadangan untuk browser tanpa dukungan container query. */
+    font-size: 0.82em;
+    font-size: min(0.82em, calc(6.5cqw + 0.4px));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
