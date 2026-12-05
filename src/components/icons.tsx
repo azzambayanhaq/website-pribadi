@@ -213,3 +213,35 @@ export function IconMessageCircle(props: IconProps) {
     </Stroke>
   );
 }
+
+export function IconUser(props: IconProps) {
+  return <Stroke {...props}><circle cx="12" cy="8" r="3.5" /><path d="M5 20a7 7 0 0 1 14 0" /></Stroke>;
+}
+
+export function IconFolder(props: IconProps) {
+  return <Stroke {...props}><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" /><path d="M3 10h18" /></Stroke>;
+}
+
+export function IconLightbulb(props: IconProps) {
+  return <Stroke {...props}><path d="M9 18h6M10 21h4M8.5 14.5A6 6 0 1 1 15.5 14.5c-.8.7-1.2 1.4-1.3 2.5h-4.4c-.1-1.1-.5-1.8-1.3-2.5Z" /></Stroke>;
+}
+
+export function IconHistory(props: IconProps) {
+  return <Stroke {...props}><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8" /><path d="M3 3v5h5M12 7v5l3 2" /></Stroke>;
+}
+
+export function IconContact(props: IconProps) {
+  return <Stroke {...props}><rect x="4" y="3" width="16" height="18" rx="2" /><circle cx="12" cy="9" r="2.5" /><path d="M8 17a4 4 0 0 1 8 0" /></Stroke>;
+}
+
+export function SidebarIcon({ id }: { id: string }) {
+  const props = { className: "h-5 w-5", "aria-hidden": true as const };
+  switch (id) {
+    case "about": return <IconUser {...props} />;
+    case "projects": return <IconFolder {...props} />;
+    case "skills": return <IconLightbulb {...props} />;
+    case "journey": return <IconHistory {...props} />;
+    case "contact": return <IconContact {...props} />;
+    default: return <IconCode {...props} />;
+  }
+}

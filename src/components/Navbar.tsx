@@ -12,6 +12,7 @@ import {
   IconMenu,
   IconMoon,
   IconSun,
+  SidebarIcon,
 } from "@/components/icons";
 
 type Theme = "light" | "dark";
@@ -49,12 +50,20 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
   const [open, setOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const pathname = usePathname();
   const theme = useSyncExternalStore(
     subscribeToTheme,
     getThemeSnapshot,
     getServerThemeSnapshot,
   );
+
+  useEffect(() => {
+    document.documentElement.style.setProperty(
+      "--sidebar-width",
+      sidebarCollapsed ? "5rem" : "16rem",
+    );
+  }, [sidebarCollapsed]);
 
   useEffect(() => {
     let savedTheme: string | null = null;
@@ -119,16 +128,20 @@ export function Navbar() {
 
   return (
     <>
-    <aside className="fixed inset-y-0 left-0 z-50 hidden w-64 flex-col border-r border-line/70 bg-ink/90 px-5 py-6 backdrop-blur-xl lg:flex">
+    <aside className={cn("fixed inset-y-0 left-0 z-50 hidden flex-col border-r border-line/70 bg-ink/90 py-6 backdrop-blur-xl transition-[width] duration-300 lg:flex", sidebarCollapsed ? "w-20 px-3" : "w-64 px-5")}>
+      <div className={cn("flex items-center", sidebarCollapsed ? "justify-center" : "justify-between")}>
       <Link href="/" aria-label={`${site.name} — ke beranda`} className="group flex items-center gap-3 rounded-lg">
         <Image src="/favicon.ico" alt="" width={40} height={40} unoptimized className="h-10 w-10 rounded-lg object-cover" />
-        <span className="leading-tight">
+        <span className={cn("leading-tight", sidebarCollapsed && "hidden")}>
           <span className="block text-sm font-medium text-fg">{site.name}</span>
           <span className="block font-mono text-[11px] text-muted">{site.role}</span>
         </span>
       </Link>
+      {!sidebarCollapsed && <button type="button" onClick={() => setSidebarCollapsed(true)} aria-label="Minimalkan sidebar" title="Minimalkan sidebar" className="grid h-8 w-8 place-items-center rounded-md text-muted transition-colors hover:bg-surface/60 hover:text-fg"><svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="m14 6-6 6 6 6" /></svg></button>}
+      </div>
+      {sidebarCollapsed && <button type="button" onClick={() => setSidebarCollapsed(false)} aria-label="Perluas sidebar" title="Perluas sidebar" className="mx-auto mt-5 grid h-8 w-8 place-items-center rounded-md text-muted transition-colors hover:bg-surface/60 hover:text-fg"><svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="m10 6 6 6-6 6" /></svg></button>}
 
-      <p className="mt-12 px-3 font-mono text-[10px] uppercase tracking-[0.18em] text-muted/75">Navigasi</p>
+      <p className={cn("mt-12 px-3 font-mono text-[10px] uppercase tracking-[0.18em] text-muted/75", sidebarCollapsed && "sr-only")}>Navigasi</p>
       <nav aria-label="Navigasi utama" className="mt-3">
         <ul className="flex flex-col gap-1">
           {navItems.map((item, index) => (
@@ -136,29 +149,31 @@ export function Navbar() {
               <Link
                 href={`/${item.id}`}
                 aria-current={pathname === `/${item.id}` ? "page" : undefined}
+                aria-label={sidebarCollapsed ? item.label : undefined}
+                title={sidebarCollapsed ? item.label : undefined}
                 className={cn(
-                  "flex items-center justify-between rounded-lg px-3 py-3 text-sm transition-colors",
+                  "flex items-center rounded-lg py-3 text-sm transition-colors",
+                  sidebarCollapsed ? "justify-center px-2" : "justify-between px-3",
                   pathname === `/${item.id}`
                     ? "bg-accent/10 text-accent"
                     : "text-muted hover:bg-surface/60 hover:text-fg",
                 )}
               >
-                {item.label}
-                <span className="font-mono text-[10px] text-muted/70">{`0${index + 1}`}</span>
+                {sidebarCollapsed ? <SidebarIcon id={item.id} /> : <>{item.label}<span className="font-mono text-[10px] text-muted/70">{`0${index + 1}`}</span></>}
               </Link>
             </li>
           ))}
         </ul>
       </nav>
-      <a href={site.github} target="_blank" rel="noopener noreferrer" className="mt-auto rounded-lg border border-line/80 px-3 py-2.5 text-sm text-muted transition-colors hover:border-accent/40 hover:text-accent">
-        GitHub <span className="sr-only">(buka di tab baru)</span>
+      <a href={site.github} target="_blank" rel="noopener noreferrer" aria-label="Profil GitHub" title="GitHub" className={cn("mt-auto rounded-lg border border-line/80 py-2.5 text-sm text-muted transition-colors hover:border-accent/40 hover:text-accent", sidebarCollapsed ? "px-2 text-center" : "px-3")}>
+        {sidebarCollapsed ? "GH" : "GitHub"} <span className="sr-only">(buka di tab baru)</span>
       </a>
     </aside>
 
     <header
       id="top"
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-colors duration-300 lg:left-64",
+        cn("fixed inset-x-0 top-0 z-50 transition-colors duration-300", sidebarCollapsed ? "lg:left-20" : "lg:left-64"),
         scrolled || open
           ? "border-b border-line/70 bg-ink/85 backdrop-blur-xl"
           : "border-b border-transparent",
