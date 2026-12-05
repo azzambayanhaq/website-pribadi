@@ -190,17 +190,19 @@ muncul otomatis; autoplay dimatikan di kartu proyek.
 
 ### Bahasa (ID/EN) — `src/components/LanguageProvider.tsx`
 
-- Pilihan bahasa disimpan di `localStorage` dengan kunci
-  `nice-dream-language`; bawaan Indonesia.
+- Bahasa bawaan adalah **English**. Pilihan disimpan di `localStorage` dengan
+  kunci `nice-dream-language`; tekan **ID** untuk memakai Bahasa Indonesia dan
+  pilihan itu bertahan saat halaman dimuat ulang.
 - Saat bahasa berganti, `LanguageProvider` memperbarui `document.documentElement.lang`,
   `document.title`, dan `meta[name="description"]`. Sebuah `MutationObserver`
   memasang kembali nilai itu bila navigasi klien Next.js menimpa metadata server.
 - Teks antarmuka dan section ada di `src/data/content.ts` sebagai pasangan
   `[Indonesia, English]`; judul/deskripsi metadata per rute ada di
   `src/data/pageCopy.ts`.
-- Metadata yang dirender server (untuk crawler dan preview media sosial) tetap
-  Bahasa Indonesia. Untuk preview media sosial versi Inggris perlu rute
-  terpisah, mis. `/en/...`.
+- Metadata yang dirender server (untuk crawler dan preview media sosial) memakai
+  Bahasa Inggris. Setelah hydration, pengunjung yang memilih ID mendapat judul
+  dan deskripsi Bahasa Indonesia. Untuk preview media sosial versi Indonesia
+  perlu rute terpisah, mis. `/id/...`.
 
 ### Keahlian dan perjalanan
 

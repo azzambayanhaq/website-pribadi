@@ -13,12 +13,12 @@ function subscribe(callback: () => void) {
 }
 function getLanguage(): Language {
   try {
-    return localStorage.getItem("nice-dream-language") === "en" ? "en" : "id";
+    return localStorage.getItem("nice-dream-language") === "id" ? "id" : "en";
   } catch {
-    return "id";
+    return "en";
   }
 }
-function getServerLanguage(): Language { return "id"; }
+function getServerLanguage(): Language { return "en"; }
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const language = useSyncExternalStore(subscribe, getLanguage, getServerLanguage);

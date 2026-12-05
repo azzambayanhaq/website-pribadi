@@ -3,30 +3,31 @@ import { pageCopy } from "@/data/pageCopy";
 import { site } from "@/data/site";
 
 const OG_IMAGE_ALT =
-  "Potret Azzam dan pratinjau website portofolio Nice Dream";
+  "Portrait of Azzam and a preview of the Nice Dream portfolio website";
 
 /**
  * Metadata per halaman agar preview media sosial tidak selalu memakai judul
  * dan URL beranda. Judul/deskripsi diambil dari `pageCopy` supaya tidak
  * duplikat dengan teks yang dipakai toggle bahasa di sisi klien.
  *
- * Metadata server memakai versi Indonesia; setelah hydration, LanguageProvider
- * menyesuaikan `document.title` dan meta description dengan bahasa aktif.
+ * Metadata server memakai versi Inggris karena itu bahasa bawaan situs;
+ * setelah hydration, LanguageProvider menyesuaikan `document.title` dan meta
+ * description bila pengunjung memilih Indonesia.
  */
 export function pageMetadata(path: string): Metadata {
   const copy = pageCopy[path] ?? pageCopy["/"];
-  const fullTitle = `${copy.title} | ${site.name}`;
+  const fullTitle = `${copy.titleEn} | ${site.name}`;
 
   return {
-    title: copy.title,
-    description: copy.description,
+    title: copy.titleEn,
+    description: copy.descriptionEn,
     alternates: { canonical: path },
     openGraph: {
       type: "website",
-      locale: "id_ID",
+      locale: "en_US",
       url: new URL(path, site.url).toString(),
       title: fullTitle,
-      description: copy.description,
+      description: copy.descriptionEn,
       siteName: site.name,
       images: [
         {
@@ -40,7 +41,7 @@ export function pageMetadata(path: string): Metadata {
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
-      description: copy.description,
+      description: copy.descriptionEn,
       images: [{ url: "/twitter-image", width: 1200, height: 630, alt: OG_IMAGE_ALT }],
     },
   };

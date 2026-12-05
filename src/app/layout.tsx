@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     default: title,
     template: `%s | ${site.name}`,
   },
-  description: site.heroDescription,
+  description: site.heroDescriptionEn,
   alternates: {
     canonical: "/",
   },
@@ -43,16 +43,16 @@ export const metadata: Metadata = {
   creator: site.name,
   openGraph: {
     type: "website",
-    locale: "id_ID",
+    locale: "en_US",
     url: site.url,
     title,
-    description: site.heroDescription,
+    description: site.heroDescriptionEn,
     siteName: site.name,
   },
   twitter: {
     card: "summary_large_image",
     title,
-    description: site.heroDescription,
+    description: site.heroDescriptionEn,
   },
 };
 
@@ -68,7 +68,7 @@ export default function RootLayout({
 }) {
   return (
     <html
-      lang="id"
+      lang="en"
       className={`${geistSans.variable} ${geistMono.variable}`}
       data-theme="dark"
       data-scroll-behavior="smooth"
