@@ -118,6 +118,7 @@ export function Navbar() {
   }, []);
 
   return (
+    <>
     <aside className="fixed inset-y-0 left-0 z-50 hidden w-64 flex-col border-r border-line/70 bg-ink/90 px-5 py-6 backdrop-blur-xl lg:flex">
       <Link href="/" aria-label={`${site.name} — ke beranda`} className="group flex items-center gap-3 rounded-lg">
         <Image src="/favicon.ico" alt="" width={40} height={40} unoptimized className="h-10 w-10 rounded-lg object-cover" />
@@ -340,5 +341,6 @@ export function Navbar() {
         </nav>
       </div>
     </header>
+    </>
   );
 }
