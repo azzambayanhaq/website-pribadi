@@ -1,15 +1,15 @@
+"use client";
+
 import { navItems, site } from "@/data/site";
 import Image from "next/image";
 import Link from "next/link";
 import { IconGithub } from "@/components/icons";
+import { useT } from "@/components/LanguageProvider";
 
-async function getCurrentYear() {
-  "use cache";
-  return new Date().getFullYear();
-}
-
-export async function Footer() {
-  const year = await getCurrentYear();
+export function Footer() {
+  const year = 2026;
+  const t = useT();
+  const navLabel = (id: string, label: string) => id === "about" ? t("Tentang", "About") : id === "projects" ? t("Proyek", "Projects") : id === "skills" ? t("Keahlian", "Skills") : id === "journey" ? t("Perjalanan", "Journey") : id === "contact" ? t("Kontak", "Contact") : label;
 
   return (
     <footer className="border-t border-line/70 bg-ink-soft/60">
@@ -28,13 +28,13 @@ export async function Footer() {
               <span className="text-sm font-medium text-fg">{site.name}</span>
             </Link>
             <p className="mt-4 text-sm leading-relaxed text-muted">
-              {site.tagline}
+              {t(site.tagline, "Building polished, easy-to-use web products and desktop applications.")}
             </p>
           </div>
 
           <nav aria-label="Navigasi footer">
             <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted/85">
-              Navigasi
+              {t("Navigasi", "Navigation")}
             </p>
             <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
               {navItems.map((item) => (
@@ -43,7 +43,7 @@ export async function Footer() {
                     href={`/${item.id}`}
                     className="text-muted transition-colors hover:text-accent"
                   >
-                    {item.label}
+                    {navLabel(item.id, item.label)}
                   </Link>
                 </li>
               ))}
@@ -65,10 +65,10 @@ export async function Footer() {
 
         <div className="mt-10 flex flex-col gap-2 border-t border-line/60 pt-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
-            &copy; {year} {site.name}. Hak cipta dilindungi.
+            &copy; {year} {site.name}. {t("Hak cipta dilindungi.", "All rights reserved.")}
           </p>
           <p className="font-mono">
-            Dibangun dengan Next.js, TypeScript &amp; Tailwind CSS
+            {t("Dibangun dengan Next.js, TypeScript & Tailwind CSS", "Built with Next.js, TypeScript & Tailwind CSS")}
           </p>
         </div>
       </div>

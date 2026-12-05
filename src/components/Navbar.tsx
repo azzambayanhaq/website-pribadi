@@ -14,6 +14,7 @@ import {
   IconSun,
   SidebarIcon,
 } from "@/components/icons";
+import { useLanguage, useT } from "@/components/LanguageProvider";
 
 type Theme = "light" | "dark";
 
@@ -57,6 +58,9 @@ export function Navbar() {
     getThemeSnapshot,
     getServerThemeSnapshot,
   );
+  const { language, setLanguage } = useLanguage();
+  const t = useT();
+  const navLabel = (id: string, label: string) => id === "about" ? t("Tentang", "About") : id === "projects" ? t("Proyek", "Projects") : id === "skills" ? t("Keahlian", "Skills") : id === "journey" ? t("Perjalanan", "Journey") : id === "contact" ? t("Kontak", "Contact") : label;
 
   useEffect(() => {
     document.documentElement.style.setProperty(
@@ -159,7 +163,7 @@ export function Navbar() {
                     : "text-muted hover:bg-surface/60 hover:text-fg",
                 )}
               >
-                {sidebarCollapsed ? <SidebarIcon id={item.id} /> : <>{item.label}<span className="font-mono text-[10px] text-muted/70">{`0${index + 1}`}</span></>}
+                {sidebarCollapsed ? <SidebarIcon id={item.id} /> : <>{navLabel(item.id, item.label)}<span className="font-mono text-[10px] text-muted/70">{`0${index + 1}`}</span></>}
               </Link>
             </li>
           ))}
@@ -218,7 +222,7 @@ export function Navbar() {
                       : "text-muted hover:text-fg",
                   )}
                 >
-                  {item.label}
+                  {navLabel(item.id, item.label)}
                   <span
                     aria-hidden="true"
                     className={cn(
@@ -233,6 +237,10 @@ export function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <div role="group" aria-label="Choose language" className="flex items-center rounded-lg border border-line/80 p-0.5 text-xs">
+            <button type="button" onClick={() => setLanguage("id")} aria-pressed={language === "id"} className={cn("rounded-md px-2 py-1.5", language === "id" ? "bg-accent text-ink" : "text-muted hover:text-fg")}>ID</button>
+            <button type="button" onClick={() => setLanguage("en")} aria-pressed={language === "en"} className={cn("rounded-md px-2 py-1.5", language === "en" ? "bg-accent text-ink" : "text-muted hover:text-fg")}>EN</button>
+          </div>
           <div
             role="group"
             aria-label="Pilih tema"
@@ -284,7 +292,7 @@ export function Navbar() {
             href="/contact"
             className="hidden rounded-lg border border-accent/40 bg-accent/10 px-4 py-2 text-sm font-medium text-accent transition-colors hover:border-accent/70 hover:bg-accent/15 md:inline-flex"
           >
-            Hubungi
+            {t("Hubungi", "Contact me")}
           </Link>
 
           <button
@@ -333,7 +341,7 @@ export function Navbar() {
                       : "text-muted hover:bg-surface/60 hover:text-fg",
                   )}
                 >
-                  {item.label}
+            {navLabel(item.id, item.label)}
                   <span className="font-mono text-[11px] text-muted/85">
                     {`0${index + 1}`}
                   </span>

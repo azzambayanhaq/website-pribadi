@@ -1,3 +1,5 @@
+"use client";
+
 import { site } from "@/data/site";
 import Link from "next/link";
 import { gallery } from "@/data/gallery";
@@ -8,8 +10,10 @@ import {
   IconGithub,
   IconMail,
 } from "@/components/icons";
+import { useT } from "@/components/LanguageProvider";
 
 export function Hero() {
+  const t = useT();
   return (
     <section
       id="hero"
@@ -32,7 +36,7 @@ export function Hero() {
                 <span className="absolute inline-flex h-full w-full animate-ping-slow rounded-full bg-accent" />
                 <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
               </span>
-              {site.availability}
+              {t(site.availability, "Open to opportunities")}
             </p>
           </Reveal>
 
@@ -50,7 +54,7 @@ export function Hero() {
 
           <Reveal delay={160}>
             <p className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-muted sm:text-lg">
-              {site.heroDescription}
+              {t(site.heroDescription, "Hi, I’m Muhammad Azzam Bayaanul Haq. I started my journey in 2026 and am learning to build web applications with AI, TypeScript, and React, as well as desktop applications with Python.")}
             </p>
           </Reveal>
 
@@ -60,7 +64,7 @@ export function Hero() {
                 href="/projects"
                 className="group inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-ink shadow-[0_18px_45px_-22px_color-mix(in_oklab,var(--color-accent)_85%,transparent)] transition-colors hover:bg-accent-soft"
               >
-                Lihat Proyek
+                {t("Lihat Proyek", "View Projects")}
                 <IconArrowRight
                   className="h-4 w-4 transition-transform group-hover:translate-x-0.5"
                   aria-hidden="true"
@@ -72,7 +76,7 @@ export function Hero() {
                 className="inline-flex items-center gap-2 rounded-xl border border-line-strong bg-surface/50 px-5 py-3 text-sm font-medium text-fg transition-colors hover:border-accent/40 hover:bg-surface"
               >
                 <IconMail className="h-4 w-4 text-accent" aria-hidden="true" />
-                Hubungi Saya
+                {t("Hubungi Saya", "Contact Me")}
               </Link>
 
               <a

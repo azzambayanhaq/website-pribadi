@@ -1,3 +1,5 @@
+"use client";
+
 import { skillGroups } from "@/data/skills";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -7,6 +9,7 @@ import {
   IconServer,
   IconWrench,
 } from "@/components/icons";
+import { useT } from "@/components/LanguageProvider";
 
 const iconMap = {
   layout: IconCode,
@@ -16,6 +19,7 @@ const iconMap = {
 };
 
 export function Skills() {
+  const t = useT();
   return (
     <section
       id="skills"
@@ -34,9 +38,9 @@ export function Skills() {
           <SectionHeading
             id="skills-title"
             index="03"
-            eyebrow="Keahlian"
-            title="Perangkat yang saya pakai sehari-hari."
-            description="Bukan daftar panjang tanpa arah, tetapi alat yang benar-benar saya gunakan untuk membangun dan merilis produk."
+            eyebrow={t("Keahlian", "Skills")}
+            title={t("Perangkat yang saya pakai sehari-hari.", "Tools I use every day.")}
+            description={t("Bukan daftar panjang tanpa arah, tetapi alat yang benar-benar saya gunakan untuk membangun dan merilis produk.", "Not a long list without direction, but the tools I actually use to build and ship products.")}
           />
         </Reveal>
 
@@ -53,10 +57,10 @@ export function Skills() {
                     </span>
                     <div>
                       <h3 className="text-base font-semibold tracking-tight text-fg">
-                        {group.title}
+                        {t(group.title, ({ "Frontend": "Frontend", "Backend & Scripting": "Backend & Scripting", "Desktop": "Desktop", "AI & Tooling": "AI & Tooling" } as Record<string, string>)[group.title] ?? group.title)}
                       </h3>
                       <p className="mt-1 text-[13px] text-muted">
-                        {group.caption}
+                        {t(group.caption, ({ "Antarmuka yang rapi dan responsif": "Clean, responsive interfaces", "Logika server dan otomasi": "Server logic and automation", "Aplikasi native lintas platform": "Cross-platform native apps", "Alat kerja, AI, dan kolaborasi": "Workflow, AI, and collaboration" } as Record<string, string>)[group.caption] ?? group.caption)}
                       </p>
                     </div>
                   </div>

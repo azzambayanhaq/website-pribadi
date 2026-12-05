@@ -4,6 +4,7 @@ import { site } from "@/data/site";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { MatrixRain } from "@/components/MatrixRain";
+import { LanguageProvider } from "@/components/LanguageProvider";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -81,11 +82,13 @@ export default function RootLayout({
           Lewati ke konten utama
         </a>
 
-        <Navbar />
-        <div className="relative z-10 pl-0 transition-[padding] duration-300 lg:pl-[var(--sidebar-width,16rem)]">
-          {children}
-          <Footer />
-        </div>
+        <LanguageProvider>
+          <Navbar />
+          <div className="relative z-10 pl-0 transition-[padding] duration-300 lg:pl-[var(--sidebar-width,16rem)]">
+            {children}
+            <Footer />
+          </div>
+        </LanguageProvider>
 
         <noscript
           dangerouslySetInnerHTML={{

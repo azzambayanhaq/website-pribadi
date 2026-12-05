@@ -1,9 +1,13 @@
+"use client";
+
 import { projects } from "@/data/projects";
 import { ProjectCard } from "@/components/ProjectCard";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
+import { useT } from "@/components/LanguageProvider";
 
 export function Projects() {
+  const t = useT();
   const featured = projects.filter((project) => project.featured);
 
   return (
@@ -17,9 +21,9 @@ export function Projects() {
           <SectionHeading
             id="projects-title"
             index="02"
-            eyebrow="Proyek Pilihan"
-            title="Beberapa hal yang sudah saya bangun."
-            description="Dari aplikasi desktop open source sampai situs web. Setiap proyek punya tautan ke demo atau kode sumbernya."
+            eyebrow={t("Proyek Pilihan", "Selected Projects")}
+            title={t("Beberapa hal yang sudah saya bangun.", "A few things I have built.")}
+            description={t("Dari aplikasi desktop open source sampai situs web. Setiap proyek punya tautan ke demo atau kode sumbernya.", "From an open-source desktop app to websites. Each project links to its live site or source code.")}
           />
         </Reveal>
 

@@ -1,3 +1,5 @@
+"use client";
+
 import type { ReactNode } from "react";
 import { Feedback } from "@/components/Feedback";
 import Image from "next/image";
@@ -13,8 +15,10 @@ import {
   IconMapPin,
   IconSparkles,
 } from "@/components/icons";
+import { useT } from "@/components/LanguageProvider";
 
 export function Contact() {
+  const t = useT();
   const whatsappDigits = site.whatsappNumber.replace(/\D/g, "");
   const whatsappIntlNumber = whatsappDigits.startsWith("0")
     ? `62${whatsappDigits.slice(1)}`
@@ -43,9 +47,9 @@ export function Contact() {
                 <SectionHeading
                   id="contact-title"
                   index="05"
-                  eyebrow="Kontak"
-                  title="Punya ide atau proyek? Mari bicara."
-                  description="Saya terbuka untuk pekerjaan freelance, kolaborasi open source, atau sekadar bertukar pikiran soal produk dan desain antarmuka."
+                  eyebrow={t("Kontak", "Contact")}
+                  title={t("Punya ide atau proyek? Mari bicara.", "Have an idea or project? Let’s talk.")}
+                  description={t("Saya terbuka untuk pekerjaan freelance, kolaborasi open source, atau sekadar bertukar pikiran soal produk dan desain antarmuka.", "I’m open to freelance work, open-source collaboration, or simply exchanging ideas about products and interface design.")}
                 />
 
                 <div className="mt-8 flex flex-wrap gap-3">
@@ -56,7 +60,7 @@ export function Contact() {
                     className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-ink transition-colors hover:bg-accent-soft"
                   >
                     <IconGithub className="h-4 w-4" aria-hidden="true" />
-                    Hubungi lewat GitHub
+                    {t("Hubungi lewat GitHub", "Connect on GitHub")}
                     <IconArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     <span className="sr-only"> (buka di tab baru)</span>
                   </a>
@@ -68,7 +72,7 @@ export function Contact() {
                     className="inline-flex items-center gap-2 rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-ink transition-colors hover:bg-accent-soft"
                   >
                     <IconMessageCircle className="h-4 w-4" aria-hidden="true" />
-                    Chat via WhatsApp
+                    {t("Chat via WhatsApp", "Chat on WhatsApp")}
                     <span className="sr-only"> (buka di tab baru)</span>
                   </a>
 
@@ -95,7 +99,7 @@ export function Contact() {
                         className="h-4 w-4 text-accent"
                         aria-hidden="true"
                       />
-                      Kirim Email
+                      {t("Kirim Email", "Send Email")}
                     </a>
                   ) : null}
                 </div>
@@ -119,12 +123,12 @@ export function Contact() {
                   />
                   <ContactRow
                     icon={<IconMapPin className="h-4 w-4" />}
-                    label="Lokasi"
+                    label={t("Lokasi", "Location")}
                     value={site.location}
                   />
                   <ContactRow
                     icon={<IconSparkles className="h-4 w-4" />}
-                    label="Status"
+                    label={t("Status", "Availability")}
                     value={site.availability}
                   />
                   {site.email ? (

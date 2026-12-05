@@ -1,6 +1,7 @@
 import type { Project } from "@/data/projects";
 import { cn } from "@/lib/cn";
 import { ProjectThumbnail } from "@/components/ProjectThumbnail";
+import { useT } from "@/components/LanguageProvider";
 import {
   IconArrowUpRight,
   IconCheck,
@@ -13,6 +14,7 @@ type ProjectCardProps = {
 };
 
 export function ProjectCard({ project, className }: ProjectCardProps) {
+  const t = useT();
   const {
     title,
     category,
@@ -58,11 +60,11 @@ export function ProjectCard({ project, className }: ProjectCardProps) {
         </div>
 
         <h3 className="mt-3 text-xl font-semibold tracking-tight text-fg sm:text-2xl">
-          {title}
+          {project.slug === "website-pribadi" ? t(title, "Portfolio Website") : title}
         </h3>
 
         <p className="mt-2.5 text-sm leading-relaxed text-muted">
-          {description}
+          {project.slug === "netdqm" ? t(description, "An open-source computer lab management app for monitoring student screens, remote control, broadcasting lessons, file transfer, quizzes, and attendance—all on a local network without telemetry.") : project.slug === "website-pribadi" ? t(description, "The website you are viewing. Built with the App Router, a compact CSS variable-based design system, scroll reveal animations, and keyboard-friendly navigation.") : description}
         </p>
 
         {highlights?.length ? (
@@ -98,7 +100,7 @@ export function ProjectCard({ project, className }: ProjectCardProps) {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3.5 py-2 text-[13px] font-semibold text-ink transition-colors hover:bg-accent-soft"
             >
-              Cek websitenya
+              {t("Cek websitenya", "Visit website")}
               <IconArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               <span className="sr-only"> (buka di tab baru)</span>
             </a>
