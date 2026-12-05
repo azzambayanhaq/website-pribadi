@@ -1,6 +1,23 @@
+import { useSyncExternalStore } from "react";
 import type { Project, ProjectAccent } from "@/data/projects";
 import { PhotoGallery } from "@/components/PhotoGallery";
 import { cn } from "@/lib/cn";
+
+type Theme = "light" | "dark";
+const THEME_CHANGE_EVENT = "nice-dream-theme-change";
+
+function subscribeToTheme(callback: () => void) {
+  window.addEventListener(THEME_CHANGE_EVENT, callback);
+  return () => window.removeEventListener(THEME_CHANGE_EVENT, callback);
+}
+
+function getThemeSnapshot(): Theme {
+  return document.documentElement.dataset.theme === "light" ? "light" : "dark";
+}
+
+function getServerThemeSnapshot(): Theme {
+  return "dark";
+}
 
 const tones: Record<
   ProjectAccent,
@@ -33,6 +50,16 @@ function hostOf(url?: string) {
 
 export function ProjectThumbnail({ project }: { project: Project }) {
   const tone = tones[project.accent];
+  const theme = useSyncExternalStore(
+    subscribeToTheme,
+    getThemeSnapshot,
+    getServerThemeSnapshot,
+  );
+  const projectImages = project.images ?? [];
+  const themeImages =
+    project.slug === "website-pribadi" && theme === "light"
+      ? [...projectImages].reverse()
+      : projectImages;
 
   return (
     <div className="relative h-full min-h-52 w-full overflow-hidden bg-ink-soft">
@@ -82,7 +109,8 @@ export function ProjectThumbnail({ project }: { project: Project }) {
         {project.images?.length ? (
           <div className="relative aspect-[4/3] min-h-56 w-full flex-none overflow-hidden rounded-lg border border-line/60 bg-ink lg:aspect-auto lg:min-h-0 lg:flex-1">
             <PhotoGallery
-              images={project.images}
+              key={project.slug === "website-pribadi" ? theme : project.slug}
+              images={themeImages}
               autoPlayMs={0}
               sizes="(min-width: 1024px) 440px, 92vw"
               className="absolute inset-0"

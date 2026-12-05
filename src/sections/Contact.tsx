@@ -129,7 +129,7 @@ export function Contact() {
                   <ContactRow
                     icon={<IconSparkles className="h-4 w-4" />}
                     label={t("Status", "Availability")}
-                    value={site.availability}
+                    value={t(site.availability, "Open to collaboration")}
                   />
                   {site.email ? (
                     <ContactRow

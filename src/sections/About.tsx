@@ -36,19 +36,19 @@ export function About() {
             <div className="mt-8 space-y-5 text-pretty leading-relaxed text-muted">
               <Reveal delay={80}>
                 <p>
-                  {t("Nama saya Muhammad Azzam Bayaanul Haq. Saya lahir pada tahun 1999 dan merupakan lulusan jurusan Otomotif SMK Negeri 1 Gunung Sindur tahun 2017.", "My name is Muhammad Azzam Bayaanul Haq. I was born in 1999 and graduated from the Automotive program at SMK Negeri 1 Gunung Sindur in 2017.")}
+                  {t("Nama saya Muhammad Azzam Bayaanul Haq. Saya lahir pada 1999 dan lulus dari jurusan Otomotif di SMK Negeri 1 Gunung Sindur pada 2017.", "My name is Muhammad Azzam Bayaanul Haq. I was born in 1999 and graduated from the Automotive program at SMK Negeri 1 Gunung Sindur in 2017.")}
                 </p>
               </Reveal>
 
               <Reveal delay={140}>
                 <p>
-                  {t("Sejak 2018 saya bekerja di DQM (Darul Qur’an Mulia). Saya pernah bertugas sebagai operator laboratorium komputer dan kini bekerja sebagai teknisi jaringan. Walaupun masih terus mengembangkan kemampuan, saya selalu ingin belajar lebih tentang ilmu teknologi. Saya juga sedang menempuh pendidikan S1 Manajemen Keuangan di Universitas Pamulang.", "I have worked at DQM (Darul Qur’an Mulia) since 2018. I previously worked as a computer lab operator and now work as a network technician. I am still developing my skills and remain eager to learn more about technology. I am also pursuing a bachelor’s degree in Financial Management at Universitas Pamulang.")}
+                  {t("Sejak 2018, saya bekerja di DQM (Darul Qur’an Mulia). Saya pernah menjadi operator laboratorium komputer dan kini bekerja sebagai teknisi jaringan. Saya juga sedang menempuh pendidikan S1 Manajemen Keuangan di Universitas Pamulang. Saya terus mengembangkan kemampuan dan memperdalam pengetahuan, terutama di bidang teknologi.", "Since 2018, I have worked at DQM (Darul Qur’an Mulia). I previously worked as a computer lab operator and now work as a network technician. I am also pursuing a bachelor’s degree in Financial Management at Universitas Pamulang. I continue to develop my skills and deepen my knowledge, especially in technology.")}
                 </p>
               </Reveal>
 
               <Reveal delay={200}>
                 <p>
-                  {t("Saya mulai belajar pemrograman dari teman sekantor. Dari proses belajar itu, saya berhasil membuat produk pertama saya, NetDQM, beserta situs untuk mengunduhnya. Sekarang saya sedang mencoba hal-hal baru dan sangat terbuka terhadap saran serta masukan.", "I began learning to code from a colleague. Through that learning process, I built my first product, NetDQM, along with its download website. I am now exploring new things and welcome suggestions and feedback.")}
+                  {t("Saya mulai mengenal pemrograman dari seorang teman sekantor. Dari proses belajar tersebut, saya mengembangkan NetDQM, produk pertama saya, beserta situs untuk mengunduhnya. Saat ini, saya terus mencoba hal-hal baru dan terbuka terhadap saran serta masukan.", "I first learned about programming from a colleague. Through that learning process, I built NetDQM, my first product, and created a website where people can download it. I am now exploring new ideas and welcome suggestions and feedback.")}
                 </p>
               </Reveal>
 

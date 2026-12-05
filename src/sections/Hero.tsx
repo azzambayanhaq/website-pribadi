@@ -86,7 +86,7 @@ export function Hero() {
                 <span className="absolute inline-flex h-full w-full animate-ping-slow rounded-full bg-accent" />
                 <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
               </span>
-              {t(site.availability, "Open to opportunities")}
+              {t(site.availability, "Open to collaboration")}
             </p>
           </Reveal>
 
@@ -107,7 +107,7 @@ export function Hero() {
 
           <Reveal delay={160}>
             <p className="mt-6 max-w-xl text-pretty text-base leading-relaxed text-muted sm:text-lg">
-              {t(site.heroDescription, "Hi, I’m Muhammad Azzam Bayaanul Haq. I started my journey in 2026 and am learning to build web applications with AI, TypeScript, and React, as well as desktop applications with Python.")}
+              {t(site.heroDescription, "I’m Azzam. I’m learning software development by building real projects—from web applications with React, TypeScript, and AI assistance to desktop applications with Python.")}
             </p>
           </Reveal>
 

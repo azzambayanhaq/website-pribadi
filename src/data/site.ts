@@ -25,7 +25,7 @@ export const site: Site = {
   initials: "ND",
   role: "Vibe Coder",
   location: "Indonesia",
-  availability: "Mencari Peluang",
+  availability: "Terbuka untuk Kolaborasi",
   email: "",
   instagramHandle: "azzam_bayanhaq",
   instagramUrl: "https://www.instagram.com/azzam_bayanhaq/",
@@ -37,7 +37,7 @@ export const site: Site = {
   tagline:
     "Membangun produk web dan aplikasi desktop yang rapi dan enak dipakai.",
   heroDescription:
-    "Perkenalkan, nama saya Muhammad Azzam Bayaanul Haq. Saya baru memulai pada tahun 2026. Saat ini saya sedang belajar membangun aplikasi web dengan bantuan AI, TypeScript, dan React, serta aplikasi desktop dengan Python.",
+    "Saya Azzam. Saya belajar pengembangan software dengan membangun proyek nyata—mulai dari aplikasi web menggunakan React, TypeScript, dan bantuan AI, hingga aplikasi desktop dengan Python.",
 };
 
 export const navItems = [

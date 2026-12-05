@@ -32,16 +32,20 @@ export const projects: Project[] = [
     stack: ["Python", "PySide6", "asyncio", "Qt", "Windows", "Linux"],
     images: [
       {
-        src: "/projects/netdqm/home.webp",
-        alt: "Halaman beranda NetDQM dengan tampilan konsol lab komputer",
+        src: "/projects/netdqm/console.png",
+        alt: "Tangkapan layar konsol guru NetDQM dengan dua belas kartu siswa dan panel chat",
       },
       {
-        src: "/projects/netdqm/features.webp",
-        alt: "Halaman fitur NetDQM dengan kartu fitur aplikasi",
+        src: "/projects/netdqm/remote.png",
+        alt: "Jendela remote control NetDQM yang menampilkan layar komputer siswa",
       },
       {
-        src: "/projects/netdqm/downloads.webp",
-        alt: "Halaman unduh NetDQM dengan pilihan aplikasi siswa, guru, dan server",
+        src: "/projects/netdqm/quiz.png",
+        alt: "Dialog kuis NetDQM dengan daftar kuis dan tombol mulai",
+      },
+      {
+        src: "/projects/netdqm/attendance.png",
+        alt: "Tabel absensi siswa di aplikasi NetDQM",
       },
     ],
     highlights: [
@@ -66,8 +70,12 @@ export const projects: Project[] = [
     stack: ["Next.js 16", "TypeScript", "Tailwind CSS", "React 19"],
     images: [
       {
-        src: "/projects/portfolio/home.webp",
-        alt: "Tampilan beranda website portofolio Nice Dream",
+        src: "/projects/portfolio/home-dark.webp",
+        alt: "Tampilan website portofolio Nice Dream dalam mode gelap",
+      },
+      {
+        src: "/projects/portfolio/home-light.webp",
+        alt: "Tampilan website portofolio Nice Dream dalam mode terang",
       },
     ],
     liveUrl: site.url,
