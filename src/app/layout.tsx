@@ -82,7 +82,7 @@ export default function RootLayout({
         </a>
 
         <Navbar />
-        <div className="relative z-10">
+        <div className="relative z-10 lg:pl-64">
           {children}
           <Footer />
         </div>

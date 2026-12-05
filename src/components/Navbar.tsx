@@ -118,21 +118,57 @@ export function Navbar() {
   }, []);
 
   return (
+    <aside className="fixed inset-y-0 left-0 z-50 hidden w-64 flex-col border-r border-line/70 bg-ink/90 px-5 py-6 backdrop-blur-xl lg:flex">
+      <Link href="/" aria-label={`${site.name} — ke beranda`} className="group flex items-center gap-3 rounded-lg">
+        <Image src="/favicon.ico" alt="" width={40} height={40} unoptimized className="h-10 w-10 rounded-lg object-cover" />
+        <span className="leading-tight">
+          <span className="block text-sm font-medium text-fg">{site.name}</span>
+          <span className="block font-mono text-[11px] text-muted">{site.role}</span>
+        </span>
+      </Link>
+
+      <p className="mt-12 px-3 font-mono text-[10px] uppercase tracking-[0.18em] text-muted/75">Navigasi</p>
+      <nav aria-label="Navigasi utama" className="mt-3">
+        <ul className="flex flex-col gap-1">
+          {navItems.map((item, index) => (
+            <li key={item.id}>
+              <Link
+                href={`/${item.id}`}
+                aria-current={pathname === `/${item.id}` ? "page" : undefined}
+                className={cn(
+                  "flex items-center justify-between rounded-lg px-3 py-3 text-sm transition-colors",
+                  pathname === `/${item.id}`
+                    ? "bg-accent/10 text-accent"
+                    : "text-muted hover:bg-surface/60 hover:text-fg",
+                )}
+              >
+                {item.label}
+                <span className="font-mono text-[10px] text-muted/70">{`0${index + 1}`}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <a href={site.github} target="_blank" rel="noopener noreferrer" className="mt-auto rounded-lg border border-line/80 px-3 py-2.5 text-sm text-muted transition-colors hover:border-accent/40 hover:text-accent">
+        GitHub <span className="sr-only">(buka di tab baru)</span>
+      </a>
+    </aside>
+
     <header
       id="top"
       className={cn(
-        "fixed inset-x-0 top-0 z-50 transition-colors duration-300",
+        "fixed inset-x-0 top-0 z-50 transition-colors duration-300 lg:left-64",
         scrolled || open
           ? "border-b border-line/70 bg-ink/85 backdrop-blur-xl"
           : "border-b border-transparent",
       )}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8 lg:mx-0 lg:max-w-none lg:justify-end lg:px-8">
         <Link
           href="/"
           aria-label={`${site.name} — ke beranda`}
           onClick={() => setOpen(false)}
-          className="group flex items-center gap-3 rounded-lg"
+          className="group flex items-center gap-3 rounded-lg lg:hidden"
         >
           <Image
             src="/favicon.ico"
@@ -152,7 +188,7 @@ export function Navbar() {
           </span>
         </Link>
 
-        <nav aria-label="Navigasi utama" className="hidden md:block">
+        <nav aria-label="Navigasi utama" className="hidden md:block lg:hidden">
           <ul className="flex items-center gap-1">
             {navItems.map((item) => (
               <li key={item.id}>
