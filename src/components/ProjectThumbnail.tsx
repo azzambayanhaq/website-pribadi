@@ -114,7 +114,8 @@ export function ProjectThumbnail({ project }: { project: Project }) {
               autoPlayMs={0}
               sizes="(min-width: 1024px) 440px, 92vw"
               className="absolute inset-0"
-              imageClassName="object-contain p-1"
+              imageFit="contain"
+              imageClassName="p-1"
             />
           </div>
         ) : (

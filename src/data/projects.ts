@@ -32,20 +32,8 @@ export const projects: Project[] = [
     stack: ["Python", "PySide6", "asyncio", "Qt", "Windows", "Linux"],
     images: [
       {
-        src: "/projects/netdqm/console.png",
-        alt: "Tangkapan layar konsol guru NetDQM dengan dua belas kartu siswa dan panel chat",
-      },
-      {
-        src: "/projects/netdqm/remote.png",
-        alt: "Jendela remote control NetDQM yang menampilkan layar komputer siswa",
-      },
-      {
-        src: "/projects/netdqm/quiz.png",
-        alt: "Dialog kuis NetDQM dengan daftar kuis dan tombol mulai",
-      },
-      {
-        src: "/projects/netdqm/attendance.png",
-        alt: "Tabel absensi siswa di aplikasi NetDQM",
+        src: "/projects/netdqm/home-selected.png",
+        alt: "Halaman utama website NetDQM berbahasa Inggris dalam mode gelap",
       },
     ],
     highlights: [

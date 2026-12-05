@@ -27,6 +27,7 @@ type PhotoGalleryProps = {
   sizes?: string;
   className?: string;
   imageClassName?: string;
+  imageFit?: "cover" | "contain";
   /** Skema warna tombol & titik navigasi. `photo` untuk foto berlatar terang. */
   controlTone?: "theme" | "photo";
 };
@@ -41,6 +42,7 @@ export function PhotoGallery({
   sizes = "(min-width: 1024px) 460px, (min-width: 640px) 420px, 92vw",
   className,
   imageClassName,
+  imageFit = "cover",
   controlTone = "theme",
 }: PhotoGalleryProps) {
   const photoControls = controlTone === "photo";
@@ -171,7 +173,8 @@ export function PhotoGallery({
               priority={position === 0}
               sizes={sizes}
               draggable={false}
-              className={cn("object-cover object-center", imageClassName)}
+              className={cn("object-center", imageClassName)}
+              style={{ objectFit: imageFit }}
             />
           </div>
         ))}
