@@ -51,7 +51,7 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
   const [open, setOpen] = useState(false);
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(true);
   const [sidebarPeek, setSidebarPeek] = useState(false);
   const sidebarExpanded = !sidebarCollapsed || sidebarPeek;
   const pathname = usePathname();
