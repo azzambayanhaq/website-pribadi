@@ -2,9 +2,10 @@
 
 import { site } from "@/data/site";
 import Link from "next/link";
+import Image from "next/image";
 import { gallery } from "@/data/gallery";
 import { Reveal } from "@/components/Reveal";
-import { PhotoGallery } from "@/components/PhotoGallery";
+import { useEffect, useState } from "react";
 import {
   IconArrowRight,
   IconGithub,
@@ -12,8 +13,57 @@ import {
 } from "@/components/icons";
 import { useT } from "@/components/LanguageProvider";
 
+const rotatingSkills = [
+  "a Vibe Coder",
+  "learning React",
+  "learning TypeScript",
+  "learning Python",
+  "building with AI",
+];
+
 export function Hero() {
   const t = useT();
+  const [typedSkill, setTypedSkill] = useState(rotatingSkills[0]);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let skillIndex = 0;
+    let characterIndex = rotatingSkills[0].length;
+    let deleting = true;
+    let timeout: ReturnType<typeof setTimeout>;
+
+    const tick = () => {
+      const skill = rotatingSkills[skillIndex];
+
+      if (deleting) {
+        characterIndex -= 1;
+        setTypedSkill(skill.slice(0, characterIndex));
+        if (characterIndex === 0) {
+          deleting = false;
+          skillIndex = (skillIndex + 1) % rotatingSkills.length;
+          timeout = setTimeout(tick, 350);
+        } else {
+          timeout = setTimeout(tick, 45);
+        }
+        return;
+      }
+
+      const nextSkill = rotatingSkills[skillIndex];
+      characterIndex += 1;
+      setTypedSkill(nextSkill.slice(0, characterIndex));
+      if (characterIndex === nextSkill.length) {
+        deleting = true;
+        timeout = setTimeout(tick, 1500);
+      } else {
+        timeout = setTimeout(tick, 85);
+      }
+    };
+
+    timeout = setTimeout(tick, 1800);
+    return () => clearTimeout(timeout);
+  }, []);
+
   return (
     <section
       id="hero"
@@ -43,13 +93,16 @@ export function Hero() {
           <Reveal delay={80}>
             <h1
               id="hero-title"
-              className="mt-6 text-balance text-4xl font-bold tracking-tight text-fg sm:text-5xl lg:text-[3.4rem] lg:leading-[1.05]"
+              className="mt-6 text-balance text-3xl font-bold tracking-tight text-fg sm:text-5xl lg:text-[3.4rem] lg:leading-[1.05]"
             >
-              {site.name}
-              <span className="mt-2 block bg-gradient-to-r from-accent via-accent-soft to-cyan bg-clip-text text-transparent">
-                {site.role}
+              Hi, I&apos;m Azzam
+              <span className="mt-2 block min-h-[1.15em] text-[0.82em] bg-gradient-to-r from-accent via-accent-soft to-cyan bg-clip-text text-transparent">
+                <span className="text-fg">I&apos;m </span>
+                <span aria-hidden="true">{typedSkill}</span>
+                <span className="ml-1 inline-block h-[0.82em] w-[2px] translate-y-[0.08em] motion-safe:animate-pulse bg-accent" aria-hidden="true" />
               </span>
             </h1>
+            <span className="sr-only">I&apos;m a Vibe Coder, learning React, TypeScript, and Python, and building with AI.</span>
           </Reveal>
 
           <Reveal delay={160}>
@@ -102,30 +155,27 @@ export function Hero() {
 }
 
 function PortraitCard() {
+  const portrait = gallery[0];
+
+  if (!portrait) return null;
+
   return (
-    <div className="relative mx-auto w-full max-w-md sm:max-w-lg lg:mx-0 lg:max-w-none">
-      {/* Glow turquoise yang sangat halus di belakang foto */}
+    <div className="relative mx-auto aspect-square w-full max-w-[22rem] sm:max-w-[27rem] lg:max-w-[31rem]">
       <div
         aria-hidden="true"
-        className="absolute -inset-12 -z-10 rounded-[3rem] bg-[radial-gradient(ellipse_at_50%_42%,color-mix(in_oklab,var(--color-accent)_20%,transparent),transparent_64%)] blur-3xl"
+        className="absolute inset-[8%] -z-10 rounded-full bg-accent/30 blur-[70px]"
       />
-
-      {/* Bingkai: garis turquoise tipis + permukaan navy */}
-      <div className="relative rounded-[1.75rem] border border-accent/30 bg-surface/30 p-1.5 shadow-[0_40px_90px_-50px_rgba(0,0,0,0.95)] ring-1 ring-accent/[0.08]">
-        <div className="relative aspect-square overflow-hidden rounded-[1.4rem] bg-ink-soft">
-          <PhotoGallery
-            images={gallery}
-            controlTone="photo"
-            imageClassName="scale-110"
-            sizes="(min-width: 1024px) 470px, (min-width: 640px) 512px, 92vw"
-          />
-
-          {/* Label kecil bergaya editor, di area kosong foto */}
-          <span className="pointer-events-none absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-photo-ink/70 px-2.5 py-1 font-mono text-[10px] text-photo-fg/90 backdrop-blur-sm">
-            <span className="h-1 w-1 rounded-full bg-photo-accent" aria-hidden="true" />
-            {gallery.length > 1 ? "galeri foto" : "potret"}
-          </span>
-        </div>
+      <div className="absolute inset-[3%] rounded-full border border-accent/70 shadow-[0_0_26px_color-mix(in_oklab,var(--color-accent)_44%,transparent),inset_0_0_24px_color-mix(in_oklab,var(--color-accent)_14%,transparent)]" />
+      <div className="absolute inset-[6%] overflow-hidden rounded-full border-[5px] border-ink bg-ink-soft shadow-[0_28px_90px_-28px_rgba(0,0,0,0.8)]">
+        <Image
+          src={portrait.src}
+          alt={portrait.alt}
+          fill
+          priority
+          sizes="(min-width: 1024px) 470px, (min-width: 640px) 432px, 84vw"
+          className="object-cover object-center"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-accent/10" aria-hidden="true" />
       </div>
     </div>
   );
