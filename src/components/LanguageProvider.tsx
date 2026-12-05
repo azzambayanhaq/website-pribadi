@@ -2,7 +2,7 @@
 
 import { createContext, useContext, useEffect, useSyncExternalStore, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
-import { pageCopy, pageTitle } from "@/data/pageCopy";
+import { getPageCopy, pageTitle } from "@/data/pageCopy";
 
 type Language = "id" | "en";
 const LanguageContext = createContext<{ language: Language; setLanguage: (value: Language) => void } | null>(null);
@@ -28,7 +28,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   // hydration. Atribut lang, judul tab, dan meta description harus ikut
   // berganti agar pembaca layar dan mesin pencari tahu bahasa yang dipakai.
   useEffect(() => {
-    const copy = pageCopy[pathname] ?? pageCopy["/"];
+    const copy = getPageCopy(pathname);
     const desiredTitle = pageTitle(pathname, language);
     const desiredDescription =
       language === "en" ? copy.descriptionEn : copy.description;

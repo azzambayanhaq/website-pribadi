@@ -59,15 +59,28 @@ export const content = {
       "Halo, saya Azzam. Saya seorang Vibe Coder, sedang belajar React, TypeScript, dan Python, serta membangun dengan AI.",
       "Hi, I'm Azzam. I'm a Vibe Coder, learning React, TypeScript, and Python, and building with AI.",
     ),
+    /** Baris pertama judul yang terlihat; nama tetap "Azzam" di kedua bahasa. */
+    greeting: p("Halo, saya ", "Hi, I'm "),
+    /** Awalan baris kedua, sebelum teks yang berganti-ganti. */
+    linePrefix: p("Saya ", "I'm "),
     projectsCta: p("Lihat Proyek", "View Projects"),
     contactCta: p("Hubungi Saya", "Contact Me"),
-    rotatingSkills: [
-      "a Vibe Coder",
-      "learning React",
-      "learning TypeScript",
-      "learning Python",
-      "building with AI",
-    ],
+    rotatingSkills: {
+      id: [
+        "seorang Vibe Coder",
+        "sedang belajar React",
+        "sedang belajar TypeScript",
+        "sedang belajar Python",
+        "membangun dengan AI",
+      ],
+      en: [
+        "a Vibe Coder",
+        "learning React",
+        "learning TypeScript",
+        "learning Python",
+        "building with AI",
+      ],
+    },
   },
   sections: {
     about: {
@@ -226,5 +239,15 @@ export const content = {
         `Kunjungi ${host} (buka di tab baru)`,
         `Visit ${host} (opens in a new tab)`,
       ),
+  },
+  notFound: {
+    eyebrow: p("404", "404"),
+    title: p("Halaman tidak ditemukan.", "Page not found."),
+    description: p(
+      "Tautan yang Anda buka mungkin sudah dipindahkan atau tidak pernah ada. Mari kembali ke halaman utama.",
+      "The link you opened may have moved or never existed. Let’s head back home.",
+    ),
+    homeCta: p("Kembali ke beranda", "Back to home"),
+    projectsCta: p("Lihat proyek", "View projects"),
   },
 } as const;

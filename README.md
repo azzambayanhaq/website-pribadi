@@ -86,6 +86,7 @@ Kolom tabel: `id`, `name` (maks. 40 karakter, boleh kosong), `message`
 | `/skills` | Kelompok keahlian dan alat |
 | `/journey` | Timeline perjalanan belajar |
 | `/contact` | WhatsApp, Instagram + QR, dan formulir kritik & saran |
+| Rute lain | Halaman 404 kustom, dua bahasa, dengan tautan kembali ke beranda dan proyek |
 
 Di desktop, beranda sengaja hanya menampilkan hero; section lain punya halaman
 sendiri dan diakses lewat navbar. Di mobile, semua section tetap ada di beranda
@@ -111,11 +112,13 @@ src/
 │   ├── skills/page.tsx
 │   ├── journey/page.tsx
 │   ├── contact/page.tsx
+│   ├── not-found.tsx       # Halaman 404 kustom
 │   ├── robots.ts
 │   └── sitemap.ts
 ├── components/
 │   ├── Navbar.tsx          # Navigasi halaman, menu mobile, tombol tema & bahasa
 │   ├── Footer.tsx
+│   ├── NotFound.tsx        # Isi halaman 404 (dua bahasa, mengikuti tema)
 │   ├── LanguageProvider.tsx# State bahasa, sinkronisasi <html lang>, judul, deskripsi
 │   ├── SkipLink.tsx        # Tautan lompat ke konten utama (ikut bahasa aktif)
 │   ├── MatrixRain.tsx      # Latar hujan kode (canvas) + lapisan awan mode terang

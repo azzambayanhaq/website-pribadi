@@ -54,9 +54,25 @@ export const pageCopy: Record<string, PageCopy> = {
   },
 };
 
+/** Salinan untuk rute yang tidak terdaftar, dipakai halaman 404. */
+const notFoundCopy: PageCopy = {
+  title: "Halaman tidak ditemukan",
+  titleEn: "Page not found",
+  description: "Halaman yang Anda cari tidak ditemukan.",
+  descriptionEn: "The page you are looking for could not be found.",
+};
+
+/**
+ * Ambil salinan berdasarkan pathname. Rute tak dikenal memakai salinan 404,
+ * bukan salinan beranda, supaya judul tab tidak menyesatkan.
+ */
+export function getPageCopy(pathname: string): PageCopy {
+  return pageCopy[pathname] ?? notFoundCopy;
+}
+
 export function pageTitle(pathname: string, language: "id" | "en") {
   if (pathname === "/") return `${site.name} — ${site.role}`;
 
-  const copy = pageCopy[pathname] ?? pageCopy["/"];
+  const copy = getPageCopy(pathname);
   return `${language === "id" ? copy.title : copy.titleEn} | ${site.name}`;
 }

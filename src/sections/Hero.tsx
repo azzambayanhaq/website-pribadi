@@ -12,52 +12,12 @@ import {
   IconGithub,
   IconMail,
 } from "@/components/icons";
-import { useT } from "@/components/LanguageProvider";
-
-const rotatingSkills = content.hero.rotatingSkills;
+import { useLanguage, useT } from "@/components/LanguageProvider";
 
 export function Hero() {
   const t = useT();
-  const [typedSkill, setTypedSkill] = useState<string>(rotatingSkills[0]);
-
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    let skillIndex = 0;
-    let characterIndex = rotatingSkills[0].length;
-    let deleting = true;
-    let timeout: ReturnType<typeof setTimeout>;
-
-    const tick = () => {
-      const skill = rotatingSkills[skillIndex];
-
-      if (deleting) {
-        characterIndex -= 1;
-        setTypedSkill(skill.slice(0, characterIndex));
-        if (characterIndex === 0) {
-          deleting = false;
-          skillIndex = (skillIndex + 1) % rotatingSkills.length;
-          timeout = setTimeout(tick, 350);
-        } else {
-          timeout = setTimeout(tick, 45);
-        }
-        return;
-      }
-
-      const nextSkill = rotatingSkills[skillIndex];
-      characterIndex += 1;
-      setTypedSkill(nextSkill.slice(0, characterIndex));
-      if (characterIndex === nextSkill.length) {
-        deleting = true;
-        timeout = setTimeout(tick, 1500);
-      } else {
-        timeout = setTimeout(tick, 85);
-      }
-    };
-
-    timeout = setTimeout(tick, 1800);
-    return () => clearTimeout(timeout);
-  }, []);
+  const { language } = useLanguage();
+  const rotatingSkills = content.hero.rotatingSkills[language];
 
   return (
     <section
@@ -92,11 +52,12 @@ export function Hero() {
             >
               <span className="sr-only">{t(...content.hero.heading)}</span>
               <span aria-hidden="true" className="block">
-                Hi, I&apos;m Azzam
+                {t(...content.hero.greeting)}Azzam
                 <span className="mt-2 block min-h-[1.15em] text-[0.82em] bg-gradient-to-r from-accent via-accent-soft to-cyan bg-clip-text text-transparent">
-                  <span className="text-fg">I&apos;m </span>
-                  {typedSkill}
-                  <span className="ml-1 inline-block h-[0.82em] w-[2px] translate-y-[0.08em] motion-safe:animate-pulse bg-accent" />
+                  <span className="text-fg">
+                    {t(...content.hero.linePrefix)}
+                  </span>
+                  <TypedSkill key={language} skills={rotatingSkills} />
                 </span>
               </span>
             </h1>
@@ -175,5 +136,60 @@ function PortraitCard() {
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-accent/10" aria-hidden="true" />
       </div>
     </div>
+  );
+}
+
+/**
+ * Teks yang mengetik dan menghapus sendiri. Dipisah dari Hero agar saat bahasa
+ * berganti komponen ini di-mount ulang lewat `key={language}` dan mulai dari
+ * kata pertama versi bahasa tersebut.
+ */
+function TypedSkill({ skills }: { skills: readonly string[] }) {
+  const [typedSkill, setTypedSkill] = useState<string>(skills[0]);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let skillIndex = 0;
+    let characterIndex = skills[0].length;
+    let deleting = true;
+    let timeout: ReturnType<typeof setTimeout>;
+
+    const tick = () => {
+      const skill = skills[skillIndex];
+
+      if (deleting) {
+        characterIndex -= 1;
+        setTypedSkill(skill.slice(0, characterIndex));
+        if (characterIndex === 0) {
+          deleting = false;
+          skillIndex = (skillIndex + 1) % skills.length;
+          timeout = setTimeout(tick, 350);
+        } else {
+          timeout = setTimeout(tick, 45);
+        }
+        return;
+      }
+
+      const nextSkill = skills[skillIndex];
+      characterIndex += 1;
+      setTypedSkill(nextSkill.slice(0, characterIndex));
+      if (characterIndex === nextSkill.length) {
+        deleting = true;
+        timeout = setTimeout(tick, 1500);
+      } else {
+        timeout = setTimeout(tick, 85);
+      }
+    };
+
+    timeout = setTimeout(tick, 1800);
+    return () => clearTimeout(timeout);
+  }, [skills]);
+
+  return (
+    <>
+      {typedSkill}
+      <span className="ml-1 inline-block h-[0.82em] w-[2px] translate-y-[0.08em] motion-safe:animate-pulse bg-accent" />
+    </>
   );
 }
